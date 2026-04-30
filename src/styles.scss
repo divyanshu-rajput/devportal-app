@@ -1,1 +1,25 @@
-/* scaffold */
+/* rough draft */
+
+html {
+  outline: 1px dashed red; // temp
+    (
+      color: (
+        tertiary: mat.$blue-palette,
+      ),
+      density: 0,
+    )
+}
+
+  color-scheme: light;
+  background-color: var(--mat-sys-surface);
+  font: var(--mat-sys-body-medium);
+  margin: 0;
+
+html,
+  height: 100%;
+}
+
+body {
+  outline: 1px dashed red; // temp
+  font-family: Roboto, 'Helvetica Neue', sans-serif;
+/* end rough draft */
