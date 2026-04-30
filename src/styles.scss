@@ -1,25 +1,31 @@
-/* rough draft */
+@use '@angular/material' as mat;
 
 html {
-  outline: 1px dashed red; // temp
+  @include mat.theme(
     (
       color: (
+        primary: mat.$azure-palette,
         tertiary: mat.$blue-palette,
       ),
+      typography: Roboto,
       density: 0,
     )
+  );
 }
 
+body {
   color-scheme: light;
   background-color: var(--mat-sys-surface);
+  color: var(--mat-sys-on-surface);
   font: var(--mat-sys-body-medium);
   margin: 0;
+}
 
 html,
+body {
   height: 100%;
 }
 
 body {
-  outline: 1px dashed red; // temp
   font-family: Roboto, 'Helvetica Neue', sans-serif;
-/* end rough draft */
+}
