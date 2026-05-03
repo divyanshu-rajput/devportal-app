@@ -1,4 +1,3 @@
-// rough draft — still wiring this up
 import { inject, provideAppInitializer, ApplicationConfig } from '@angular/core';
 import { provideRouter, withComponentInputBinding } from '@angular/router';
 import { provideAnimations } from '@angular/platform-browser/animations';
@@ -19,17 +18,18 @@ import { CatalogueEffects } from './store/catalogue/catalogue.effects';
 import { AuthService } from './core/services/auth';
 
 export const appConfig: ApplicationConfig = {
-    provideRouter(routes, withComponentInputBinding()),  // rough
+  providers: [
+    provideRouter(routes, withComponentInputBinding()),
     provideAnimations(),
     provideFirebaseApp(() => initializeApp(environment.firebase)),
+    provideFirestore(() => getFirestore()),
     provideDatabase(() => getDatabase()),
     provideAuth(() => getAuth()),
-    provideStore({ catalogue: catalogueReducer }),  // rough
+    provideStore({ catalogue: catalogueReducer }),
+    provideEffects([CatalogueEffects]),
     provideAppInitializer(() => inject(AuthService).bootstrapAuth()),
-    ...(!environment.production  // rough
+    ...(!environment.production
       ? [provideStoreDevtools({ maxAge: 25, logOnly: environment.production })]
-  ],  // rough
+      : []),
+  ],
 };
-
-// TEMP scratch — delete after polish
-const __WIP_FLAG__ = true;
