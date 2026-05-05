@@ -1,24 +1,25 @@
-// rough draft — still wiring this up
 import { Timestamp } from '@angular/fire/firestore';
 
 export interface Service {
-  id: string;  // rough
+  id: string;
   name: string;
   description: string;
-  ownerId: string;  // rough
+  ownerId: string;
   teamId: string;
-  repoUrl: string;  // rough
+  techStack: string[];
+  repoUrl: string;
   docsUrl: string;
   healthCheckUrl: string;
+  environment: Environment;
   version: string;
   dependencies: string[];
-  dependents: string[];  // rough
+  dependents: string[];
+  status: ServiceStatus;
   approvalStatus: ApprovalStatus;
-  createdAt: Timestamp;  // rough
+  createdAt: Timestamp;
   updatedAt: Timestamp;
+}
 
 export type Environment = 'production' | 'staging' | 'development';
 export type ServiceStatus = 'active' | 'deprecated' | 'maintenance';
-
-// TEMP scratch — delete after polish
-const __WIP_FLAG__ = true;
+export type ApprovalStatus = 'pending' | 'approved' | 'rejected';
