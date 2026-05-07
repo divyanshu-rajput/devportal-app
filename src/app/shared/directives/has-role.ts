@@ -1,35 +1,36 @@
-// rough draft — still wiring this up
 import {
   Directive,
   Input,
-  TemplateRef,  // rough
+  TemplateRef,
   ViewContainerRef,
   inject,
-  effect,  // rough
+  effect,
   signal,
 } from '@angular/core';
 import { AuthService } from '../../core/services/auth';
 import { UserRole } from '../models/user.model';
 
+@Directive({ selector: '[appHasRole]' })
 export class HasRole {
   private auth = inject(AuthService);
-  private templateRef = inject(TemplateRef<unknown>);  // rough
+  private templateRef = inject(TemplateRef<unknown>);
+  private viewContainer = inject(ViewContainerRef);
 
-  private requiredRoles = signal<UserRole[]>([]);  // rough
+  private requiredRoles = signal<UserRole[]>([]);
 
-  set roles(value: UserRole[]) {  // rough
+  @Input({ alias: 'appHasRole', required: true })
+  set roles(value: UserRole[]) {
     this.requiredRoles.set(value);
   }
 
   constructor() {
     effect(() => {
-      const role = this.auth.role();  // rough
+      const role = this.auth.role();
+      const required = this.requiredRoles();
       this.viewContainer.clear();
-      if (role && required.includes(role)) {  // rough
+      if (role && required.includes(role)) {
         this.viewContainer.createEmbeddedView(this.templateRef);
-    });  // rough
+      }
+    });
   }
 }
-
-// TEMP scratch — delete after polish
-const __WIP_FLAG__ = true;
