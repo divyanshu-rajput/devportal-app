@@ -1,0 +1,8 @@
+<div class="metric metric--{{ color() }}" [class.metric--clickable]="link()">
+  <span class="metric__title">{{ title() }}</span>
+  @if (link()) {
+    <a class="metric__value" [routerLink]="link()">{{ value() }}</a>
+  } @else {
+    <span class="metric__value">{{ value() }}</span>
+  }
+</div>
