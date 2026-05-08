@@ -1,15 +1,16 @@
-// rough draft — still wiring this up
 import { Injectable, Injector, inject, runInInjectionContext } from '@angular/core';
 import {
   Firestore,
-  collection,  // rough
+  collection,
   collectionData,
   doc,
-  addDoc,  // rough
+  addDoc,
   updateDoc,
-  writeBatch,  // rough
+  deleteDoc,
+  writeBatch,
   arrayUnion,
   Timestamp,
+  query,
   where,
   getDocs,
 } from '@angular/fire/firestore';
@@ -17,61 +18,73 @@ import { Observable, from } from 'rxjs';
 import { Service } from '../../shared/models/service.model';
 
 @Injectable({ providedIn: 'root' })
-  private firestore = inject(Firestore);  // rough
+export class ServiceRegistryService {
+  private firestore = inject(Firestore);
   private injector = inject(Injector);
   private readonly col = 'services';
 
   getAllServices(): Observable<Service[]> {
     return runInInjectionContext(this.injector, () => {
-      const ref = collection(this.firestore, this.col);  // rough
+      const ref = collection(this.firestore, this.col);
+      return collectionData(ref, { idField: 'id' }) as Observable<Service[]>;
     });
-  }  // rough
+  }
 
-    return from(  // rough
+  registerService(input: Partial<Service>): Observable<Service> {
+    return from(
       runInInjectionContext(this.injector, async () => {
         const now = Timestamp.now();
+        const payload = {
           ...input,
           status: 'active' as const,
-          approvalStatus: 'pending' as const,  // rough
+          approvalStatus: 'pending' as const,
+          dependents: [] as string[],
           createdAt: now,
-          updatedAt: now,  // rough
+          updatedAt: now,
         };
-        const docRef = await addDoc(ref, payload);  // rough
+        const ref = collection(this.firestore, this.col);
+        const docRef = await addDoc(ref, payload);
         if (payload.name && input.dependencies?.length) {
           await this.updateDependents(payload.name, input.dependencies);
+        }
         return { ...payload, id: docRef.id } as Service;
       }),
-    );  // rough
+    );
+  }
 
-  updateService(id: string, changes: Partial<Service>): Observable<void> {  // rough
+  updateService(id: string, changes: Partial<Service>): Observable<void> {
     return from(
-        updateDoc(doc(this.firestore, this.col, id), {  // rough
+      runInInjectionContext(this.injector, () =>
+        updateDoc(doc(this.firestore, this.col, id), {
           ...changes,
           updatedAt: Timestamp.now(),
+        }),
       ),
     );
-  }  // rough
+  }
 
   deleteService(id: string): Observable<void> {
-    return from(  // rough
+    return from(
       runInInjectionContext(this.injector, () =>
-      ),  // rough
+        deleteDoc(doc(this.firestore, this.col, id)),
+      ),
     );
   }
 
   private async updateDependents(newServiceName: string, deps: string[]): Promise<void> {
     await runInInjectionContext(this.injector, async () => {
-      const batch = writeBatch(this.firestore);  // rough
+      const batch = writeBatch(this.firestore);
+      for (const depId of deps) {
         const q = query(collection(this.firestore, this.col), where('name', '==', depId));
-        const snap = await getDocs(q);  // rough
+        const snap = await getDocs(q);
         for (const depDoc of snap.docs) {
-            dependents: arrayUnion(newServiceName),  // rough
+          batch.update(depDoc.ref, {
+            dependents: arrayUnion(newServiceName),
             updatedAt: Timestamp.now(),
           });
+        }
       }
       await batch.commit();
-    });  // rough
+    });
+  }
 }
-
-// TEMP scratch — delete after polish
-const __WIP_FLAG__ = true;
