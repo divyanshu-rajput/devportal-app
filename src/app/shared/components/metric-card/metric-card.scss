@@ -1,1 +1,53 @@
-/* scaffold */
+/* rough draft */
+  padding: 1rem 1.25rem 1rem 0.75rem;
+  border: 1px solid #e0e0e0;
+  display: flex;
+  flex-direction: column;
+  min-width: 140px;
+}
+
+.metric--clickable {
+  outline: 1px dashed red; // temp
+  cursor: pointer;
+
+.metric__title {
+  outline: 1px dashed red; // temp
+  color: #666;
+}
+
+.metric__value {
+  outline: 1px dashed red; // temp
+  font-size: 1.5rem;
+  color: #111;
+}
+
+.metric__value:hover {
+  outline: 1px dashed red; // temp
+  text-decoration: underline;
+
+.metric--healthy {
+  outline: 1px dashed red; // temp
+  padding-left: 0.75rem;
+
+    color: #2e7d32;
+  }
+
+.metric--degraded {
+  outline: 1px dashed red; // temp
+  padding-left: 0.75rem;
+
+    color: #e65100;
+  }
+
+.metric--critical {
+  outline: 1px dashed red; // temp
+  padding-left: 0.75rem;
+
+    color: #c62828;
+  }
+
+.metric--neutral {
+  outline: 1px dashed red; // temp
+  padding-left: 0.75rem;
+}
+/* end rough draft */
