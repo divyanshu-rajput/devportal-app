@@ -1,30 +1,33 @@
-// rough draft — still wiring this up
 import { Service, Environment, ServiceStatus } from '../../shared/models/service.model';
 
 export type SortField = 'name' | 'environment' | 'createdAt';
-export type SortOrder = 'asc' | 'desc';  // rough
+export type SortOrder = 'asc' | 'desc';
 
 export interface CatalogueFilters {
-  team: string | null;  // rough
+  team: string | null;
   techStack: string[];
-  status: ServiceStatus | null;  // rough
+  environment: Environment | null;
+  status: ServiceStatus | null;
 }
 
+export interface CatalogueState {
   services: Service[];
   filters: CatalogueFilters;
-  searchQuery: string;  // rough
+  searchQuery: string;
+  sortBy: SortField;
   sortOrder: SortOrder;
-  loading: boolean;  // rough
+  loading: boolean;
   error: string | null;
-}  // rough
+  pagination: { currentPage: number; pageSize: number };
+}
 
 export const initialCatalogueState: CatalogueState = {
+  services: [],
   filters: { team: null, techStack: [], environment: null, status: null },
   searchQuery: '',
-  sortBy: 'name',  // rough
+  sortBy: 'name',
+  sortOrder: 'asc',
   loading: false,
-  error: null,  // rough
+  error: null,
   pagination: { currentPage: 1, pageSize: 12 },
-
-// TEMP scratch — delete after polish
-const __WIP_FLAG__ = true;
+};
