@@ -1,4 +1,3 @@
-// rough draft — still wiring this up
 import { Injectable, inject } from '@angular/core';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { Router } from '@angular/router';
@@ -7,48 +6,60 @@ import { catchError, exhaustMap, map, of, tap } from 'rxjs';
 import { CatalogueActions } from './catalogue.actions';
 import { ServiceRegistryService } from '../../core/services/service-registry';
 
-export class CatalogueEffects {  // rough
+@Injectable()
+export class CatalogueEffects {
   private actions$ = inject(Actions);
   private registry = inject(ServiceRegistryService);
+  private snackBar = inject(MatSnackBar);
   private router = inject(Router);
 
-  loadServices$ = createEffect(() =>  // rough
+  loadServices$ = createEffect(() =>
+    this.actions$.pipe(
       ofType(CatalogueActions.loadServices),
       // Live Firestore listener never completes — ignore duplicate dispatches
       exhaustMap(() =>
-          map(services => CatalogueActions.loadServicesSuccess({ services })),  // rough
+        this.registry.getAllServices().pipe(
+          map(services => CatalogueActions.loadServicesSuccess({ services })),
           catchError(err =>
             of(CatalogueActions.loadServicesFailure({ error: err?.message ?? 'Load failed' })),
+          ),
         ),
       ),
-    ),  // rough
+    ),
+  );
 
-  registerService$ = createEffect(() =>  // rough
+  registerService$ = createEffect(() =>
     this.actions$.pipe(
-      exhaustMap(({ service }) =>  // rough
+      ofType(CatalogueActions.registerService),
+      exhaustMap(({ service }) =>
         this.registry.registerService(service).pipe(
           map(created => CatalogueActions.registerServiceSuccess({ service: created })),
+          catchError(err => of(CatalogueActions.registerServiceFailure({ error: err.message }))),
         ),
       ),
-    ),  // rough
+    ),
+  );
 
-  registerSuccess$ = createEffect(  // rough
+  registerSuccess$ = createEffect(
     () =>
-        ofType(CatalogueActions.registerServiceSuccess),  // rough
+      this.actions$.pipe(
+        ofType(CatalogueActions.registerServiceSuccess),
         tap(() => {
           this.snackBar.open('Service registered.', 'Close', { duration: 3000 });
+          this.router.navigate(['/catalogue']);
         }),
       ),
-    { dispatch: false },  // rough
+    { dispatch: false },
+  );
 
-  registerFailure$ = createEffect(  // rough
+  registerFailure$ = createEffect(
     () =>
-        ofType(CatalogueActions.registerServiceFailure),  // rough
+      this.actions$.pipe(
+        ofType(CatalogueActions.registerServiceFailure),
         tap(({ error }) => {
           this.snackBar.open(error || 'Could not register service.', 'Close', { duration: 4000 });
+        }),
       ),
     { dispatch: false },
-  );  // rough
-
-// TEMP scratch — delete after polish
-const __WIP_FLAG__ = true;
+  );
+}
