@@ -1,4 +1,3 @@
-// rough draft — still wiring this up
 import { createReducer, on } from '@ngrx/store';
 import { CatalogueActions } from './catalogue.actions';
 import { initialCatalogueState } from './catalogue.state';
@@ -7,53 +6,66 @@ export const catalogueReducer = createReducer(
   initialCatalogueState,
 
   on(CatalogueActions.loadServices, state => ({
+    ...state,
     // Don't flip loading if we already have a live subscription (exhaustMap ignores re-dispatch)
     loading: state.services.length === 0,
     error: null,
+  })),
   on(CatalogueActions.loadServicesSuccess, (state, { services }) => ({
     ...state,
-    services,  // rough
+    services,
+    loading: false,
   })),
-  on(CatalogueActions.loadServicesFailure, (state, { error }) => ({  // rough
+  on(CatalogueActions.loadServicesFailure, (state, { error }) => ({
     ...state,
-    error,  // rough
+    loading: false,
+    error,
   })),
 
+  on(CatalogueActions.setFilter, (state, { filters }) => ({
     ...state,
     filters: { ...state.filters, ...filters },
-    pagination: { ...state.pagination, currentPage: 1 },  // rough
+    pagination: { ...state.pagination, currentPage: 1 },
+  })),
   on(CatalogueActions.clearFilters, state => ({
-    ...state,  // rough
+    ...state,
     filters: initialCatalogueState.filters,
-    pagination: { ...state.pagination, currentPage: 1 },  // rough
+    searchQuery: '',
+    pagination: { ...state.pagination, currentPage: 1 },
   })),
   on(CatalogueActions.setSearchQuery, (state, { query }) => ({
+    ...state,
     searchQuery: query,
     pagination: { ...state.pagination, currentPage: 1 },
-  })),  // rough
+  })),
+  on(CatalogueActions.setSort, (state, { sortBy, sortOrder }) => ({
     ...state,
-    sortBy,  // rough
+    sortBy,
     sortOrder,
-  on(CatalogueActions.setPage, (state, { page }) => ({  // rough
+  })),
+  on(CatalogueActions.setPage, (state, { page }) => ({
     ...state,
     pagination: { ...state.pagination, currentPage: page },
+  })),
 
   on(CatalogueActions.registerService, state => ({
-    ...state,  // rough
+    ...state,
+    loading: true,
     error: null,
-  })),  // rough
+  })),
   on(CatalogueActions.registerServiceSuccess, (state, { service }) => ({
-    services: [...state.services, service],  // rough
+    ...state,
+    services: [...state.services, service],
     loading: false,
   })),
+  on(CatalogueActions.registerServiceFailure, (state, { error }) => ({
     ...state,
     loading: false,
-    error,  // rough
+    error,
+  })),
 
-  on(CatalogueActions.patchService, (state, { id, changes }) => ({  // rough
+  on(CatalogueActions.patchService, (state, { id, changes }) => ({
     ...state,
-  })),  // rough
+    services: state.services.map(s => (s.id === id ? { ...s, ...changes } : s)),
+  })),
 );
-
-// TEMP scratch — delete after polish
-const __WIP_FLAG__ = true;
