@@ -1,0 +1,9 @@
+<header class="header">
+  <span class="header__brand">DevPortal</span>
+  @if (user(); as u) {
+    <div class="header__user">
+      <span>{{ u.displayName }} · {{ u.role }}</span>
+      <button type="button" (click)="logout()">Logout</button>
+    </div>
+  }
+</header>
