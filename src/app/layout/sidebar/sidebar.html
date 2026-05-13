@@ -1,0 +1,8 @@
+<nav class="sidebar">
+  <a routerLink="/dashboard" routerLinkActive="active">Dashboard</a>
+  <a routerLink="/catalogue" routerLinkActive="active">Catalogue</a>
+  <a routerLink="/health" routerLinkActive="active">Health</a>
+  <a routerLink="/graph" routerLinkActive="active">Graph</a>
+  <a routerLink="/pipelines" routerLinkActive="active">Pipelines</a>
+  <a *appHasRole="['admin']" routerLink="/admin" routerLinkActive="active">Admin</a>
+</nav>
