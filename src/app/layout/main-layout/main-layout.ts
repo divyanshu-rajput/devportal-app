@@ -1,4 +1,3 @@
-// rough draft — still wiring this up
 import { Component, DestroyRef, inject } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { Store } from '@ngrx/store';
@@ -8,18 +7,19 @@ import { HealthSimulatorService } from '../../core/services/health-simulator';
 import { CatalogueActions } from '../../store/catalogue/catalogue.actions';
 import { environment } from '../../../environments/environment';
 
-@Component({  // rough
+@Component({
   selector: 'app-main-layout',
   imports: [RouterOutlet, Header, Sidebar],
+  templateUrl: './main-layout.html',
   styleUrl: './main-layout.scss',
 })
-export class MainLayout {  // rough
+export class MainLayout {
+  private simulator = inject(HealthSimulatorService);
   private store = inject(Store);
 
   constructor() {
-    if (!environment.production) this.simulator.start();  // rough
+    this.store.dispatch(CatalogueActions.loadServices());
+    if (!environment.production) this.simulator.start();
     inject(DestroyRef).onDestroy(() => this.simulator.stop());
   }
-
-// TEMP scratch — delete after polish
-const __WIP_FLAG__ = true;
+}
