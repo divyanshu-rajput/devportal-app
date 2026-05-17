@@ -1,39 +1,46 @@
-/* rough draft */
+@use '../../auth';
 
 :host {
-  outline: 1px dashed red; // temp
+  display: block;
 }
 
+.verify-email__help {
   margin: 0;
   font-size: 0.875rem;
+  color: #555;
   line-height: 1.45;
   text-align: center;
+}
 
 .verify-email__actions {
-  outline: 1px dashed red; // temp
+  display: flex;
   flex-direction: column;
   gap: 0.75rem;
+}
 
 .verify-email__link {
-  outline: 1px dashed red; // temp
+  display: block;
   text-align: center;
   text-decoration: none;
+}
 
 .btn-secondary {
-  outline: 1px dashed red; // temp
+  width: 100%;
   padding: 0.625rem 1rem;
   border: 1px solid #ccc;
+  border-radius: 6px;
   background: #fff;
   color: #333;
+  font-size: 0.9375rem;
   font-weight: 500;
   cursor: pointer;
 
   &:hover:not(:disabled) {
-  outline: 1px dashed red; // temp
     background: #f5f5f5;
+  }
 
   &:disabled {
-  outline: 1px dashed red; // temp
+    opacity: 0.65;
     cursor: not-allowed;
   }
-/* end rough draft */
+}

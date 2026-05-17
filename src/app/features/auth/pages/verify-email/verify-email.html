@@ -1,45 +1,55 @@
-<!-- rough draft -->
+<div class="auth-card">
   <header class="auth-card__header">
     <h1>Verify your email</h1>
+    <p class="auth-card__subtitle">
       @if (email()) {
-  <!-- TODO: clean up -->
         We sent a verification link to <strong>{{ email() }}</strong>
+      } @else {
         Check your inbox for the verification link
       }
-  <!-- TODO: clean up -->
+    </p>
   </header>
 
+  <p class="auth-info">
     Click the link in the email to activate your account. Check your spam or promotions folder if
     you don't see it within a few minutes.
+  </p>
 
   @if (error()) {
+    <p class="auth-alert" role="alert">{{ error() }}</p>
   }
 
+  @if (success()) {
     <p class="auth-success" role="status">{{ success() }}</p>
   }
 
   <div class="verify-email__actions">
     @if (hasSession()) {
+      <button
         type="button"
-  <!-- TODO: clean up -->
         class="btn-primary"
+        (click)="continueAfterVerify()"
         [disabled]="loading() || checking()"
       >
-  <!-- TODO: clean up -->
+        {{ checking() ? 'Checking…' : "I've verified my email" }}
       </button>
 
+      <button
         type="button"
         class="btn-secondary"
+        (click)="resend()"
         [disabled]="loading() || checking()"
-  <!-- TODO: clean up -->
       >
+        {{ loading() ? 'Sending…' : 'Resend verification email' }}
       </button>
     } @else {
-  <!-- TODO: clean up -->
+      <p class="verify-email__help">
         Sign in with the same email and password you used to register. You'll return here to resend
         the link if needed.
+      </p>
       <a routerLink="/auth/login" class="btn-primary verify-email__link">Sign in to continue</a>
     }
+  </div>
 
   <p class="auth-footer">Wrong account? <a routerLink="/auth/register">Register again</a></p>
-<!-- end rough draft -->
+</div>
