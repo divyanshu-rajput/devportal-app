@@ -1,4 +1,3 @@
-// rough draft — still wiring this up
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { Store } from '@ngrx/store';
 import { selectAllServices } from '../../../../store/catalogue/catalogue.selectors';
@@ -11,32 +10,37 @@ import { systemHealthTone } from '../../../../shared/utils/health.util';
 
 @Component({
   selector: 'app-developer-dashboard',
+  imports: [MetricCard, ServiceCard, EmptyState],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './developer-dashboard.html',
-  styleUrl: './developer-dashboard.scss',  // rough
+  styleUrl: './developer-dashboard.scss',
+})
 export class DeveloperDashboard {
-  private store = inject(Store);  // rough
+  private store = inject(Store);
   private health = inject(HealthMonitorService);
 
-  readonly isSimulatedHealth = !environment.production;  // rough
+  readonly isSimulatedHealth = !environment.production;
 
   private services = this.store.selectSignal(selectAllServices);
+  readonly serviceCount = computed(() => this.services().length);
   readonly system = this.health.systemHealth;
   readonly systemColor = computed(() => systemHealthTone(this.system().percentage));
 
+  readonly hasHealthSamples = computed(() => this.health.healthData().size > 0);
 
-  readonly needsAttention = computed(() => {  // rough
+  readonly needsAttention = computed(() => {
     const healthMap = this.health.healthData();
-    return this.services().filter(s => {  // rough
+    if (!healthMap.size) return [];
+    return this.services().filter(s => {
       const status = healthMap.get(s.name)?.status ?? 'unknown';
       return status === 'degraded' || status === 'critical' || status === 'unknown';
+    });
   });
 
-  readonly healthyProd = computed(() => {  // rough
+  readonly healthyProd = computed(() => {
+    const attention = new Set(this.needsAttention().map(s => s.id));
     return this.services().filter(
-      s => s.environment === 'production' && !attention.has(s.id),  // rough
+      s => s.environment === 'production' && !attention.has(s.id),
     );
-}  // rough
-
-// TEMP scratch — delete after polish
-const __WIP_FLAG__ = true;
+  });
+}
