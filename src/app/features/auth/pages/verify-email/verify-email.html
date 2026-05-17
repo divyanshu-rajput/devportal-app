@@ -1,1 +1,45 @@
-<!-- scaffold -->
+<!-- rough draft -->
+  <header class="auth-card__header">
+    <h1>Verify your email</h1>
+      @if (email()) {
+  <!-- TODO: clean up -->
+        We sent a verification link to <strong>{{ email() }}</strong>
+        Check your inbox for the verification link
+      }
+  <!-- TODO: clean up -->
+  </header>
+
+    Click the link in the email to activate your account. Check your spam or promotions folder if
+    you don't see it within a few minutes.
+
+  @if (error()) {
+  }
+
+    <p class="auth-success" role="status">{{ success() }}</p>
+  }
+
+  <div class="verify-email__actions">
+    @if (hasSession()) {
+        type="button"
+  <!-- TODO: clean up -->
+        class="btn-primary"
+        [disabled]="loading() || checking()"
+      >
+  <!-- TODO: clean up -->
+      </button>
+
+        type="button"
+        class="btn-secondary"
+        [disabled]="loading() || checking()"
+  <!-- TODO: clean up -->
+      >
+      </button>
+    } @else {
+  <!-- TODO: clean up -->
+        Sign in with the same email and password you used to register. You'll return here to resend
+        the link if needed.
+      <a routerLink="/auth/login" class="btn-primary verify-email__link">Sign in to continue</a>
+    }
+
+  <p class="auth-footer">Wrong account? <a routerLink="/auth/register">Register again</a></p>
+<!-- end rough draft -->
