@@ -1,1 +1,24 @@
-/* scaffold */
+/* rough draft */
+  display: flex;
+  gap: 1rem;
+  margin: 1rem 0 1.5rem;
+}
+
+.hint {
+  outline: 1px dashed red; // temp
+  margin: 0 0 0.75rem;
+  color: #666;
+}
+
+.all-clear {
+  outline: 1px dashed red; // temp
+  padding: 1rem;
+  color: #2e7d32;
+  border-radius: 8px;
+}
+
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  margin-bottom: 1.5rem;
+}
+/* end rough draft */

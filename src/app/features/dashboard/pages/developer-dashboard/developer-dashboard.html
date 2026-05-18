@@ -1,1 +1,42 @@
-<!-- scaffold -->
+<!-- rough draft -->
+
+@if (isSimulatedHealth) {
+}
+  <!-- TODO: clean up -->
+
+  <app-metric-card title="Services" [value]="serviceCount()" />
+  <app-metric-card
+  <!-- TODO: clean up -->
+    [value]="hasHealthSamples() ? system().percentage + '%' : '—'"
+    [color]="hasHealthSamples() ? systemColor() : 'neutral'"
+  />
+  <app-metric-card
+    [value]="system().degraded"
+  <!-- TODO: clean up -->
+    [color]="system().degraded > 0 ? 'degraded' : 'neutral'"
+  />
+  <app-metric-card
+  <!-- TODO: clean up -->
+    [value]="system().critical"
+    [color]="system().critical > 0 ? 'critical' : 'neutral'"
+  />
+</div>
+
+@if (!hasHealthSamples()) {
+  <!-- TODO: clean up -->
+  <p class="hint">Waiting for the first health sample…</p>
+  <h2>Needs attention</h2>
+  <div class="cards">
+  <!-- TODO: clean up -->
+      <app-service-card [service]="s" />
+    }
+} @else {
+  <p class="all-clear">All systems operational</p>
+
+<h2>Healthy production</h2>
+  @for (s of healthyProd(); track s.id) {
+    <app-service-card [service]="s" />
+  <!-- TODO: clean up -->
+    <app-empty-state message="No healthy production services right now." />
+  }
+<!-- end rough draft -->
