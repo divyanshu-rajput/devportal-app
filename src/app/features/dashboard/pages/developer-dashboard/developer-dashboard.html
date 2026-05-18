@@ -1,42 +1,49 @@
-<!-- rough draft -->
+<h1>Dashboard</h1>
 
 @if (isSimulatedHealth) {
+  <p class="hint">Health metrics are simulated in development (in-memory, every 30s).</p>
 }
-  <!-- TODO: clean up -->
 
+<div class="row">
   <app-metric-card title="Services" [value]="serviceCount()" />
   <app-metric-card
-  <!-- TODO: clean up -->
+    title="System health"
     [value]="hasHealthSamples() ? system().percentage + '%' : '—'"
     [color]="hasHealthSamples() ? systemColor() : 'neutral'"
+    link="/health"
   />
   <app-metric-card
+    title="Degraded"
     [value]="system().degraded"
-  <!-- TODO: clean up -->
     [color]="system().degraded > 0 ? 'degraded' : 'neutral'"
+    link="/health"
   />
   <app-metric-card
-  <!-- TODO: clean up -->
+    title="Critical"
     [value]="system().critical"
     [color]="system().critical > 0 ? 'critical' : 'neutral'"
+    link="/health"
   />
 </div>
 
 @if (!hasHealthSamples()) {
-  <!-- TODO: clean up -->
   <p class="hint">Waiting for the first health sample…</p>
+} @else if (needsAttention().length) {
   <h2>Needs attention</h2>
   <div class="cards">
-  <!-- TODO: clean up -->
+    @for (s of needsAttention(); track s.id) {
       <app-service-card [service]="s" />
     }
+  </div>
 } @else {
   <p class="all-clear">All systems operational</p>
+}
 
 <h2>Healthy production</h2>
+<div class="cards">
   @for (s of healthyProd(); track s.id) {
     <app-service-card [service]="s" />
-  <!-- TODO: clean up -->
+  } @empty {
     <app-empty-state message="No healthy production services right now." />
   }
-<!-- end rough draft -->
+</div>
