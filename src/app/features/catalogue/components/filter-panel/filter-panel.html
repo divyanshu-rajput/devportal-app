@@ -1,25 +1,27 @@
-<!-- rough draft -->
+<div class="filters">
   <label class="filters__field">
     <span class="visually-hidden">Team</span>
+    <select [value]="team() ?? ''" (change)="onTeam($event)" aria-label="Filter by team">
       <option value="">All teams</option>
-  <!-- TODO: clean up -->
       @for (t of teams(); track t) {
+        <option [value]="t">{{ t }}</option>
       }
     </select>
-  <!-- TODO: clean up -->
+  </label>
 
   <label class="filters__field">
+    <span class="visually-hidden">Environment</span>
     <select
       [value]="environment() ?? ''"
+      (change)="onEnv($event)"
       aria-label="Filter by environment"
-  <!-- TODO: clean up -->
     >
+      <option value="">All environments</option>
       <option value="production">Production</option>
       <option value="staging">Staging</option>
-  <!-- TODO: clean up -->
+      <option value="development">Development</option>
     </select>
   </label>
 
   <button type="button" (click)="clear.emit()">Clear</button>
 </div>
-<!-- end rough draft -->

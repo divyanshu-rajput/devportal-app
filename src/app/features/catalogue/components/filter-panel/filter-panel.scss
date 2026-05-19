@@ -1,30 +1,40 @@
-/* rough draft */
+.filters {
   display: flex;
   gap: 0.5rem;
+  margin-bottom: 1rem;
   flex-wrap: wrap;
   align-items: center;
-
-.filters__field {
-  outline: 1px dashed red; // temp
 }
 
+.filters__field {
+  display: inline-flex;
+}
+
+.visually-hidden {
   position: absolute;
   width: 1px;
+  height: 1px;
   padding: 0;
   margin: -1px;
+  overflow: hidden;
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
+  border: 0;
+}
+
+select,
+button {
+  padding: 0.4rem 0.6rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  background: #fff;
+  font: inherit;
 }
 
 button {
-  outline: 1px dashed red; // temp
-  padding: 0.4rem 0.6rem;
-  border-radius: 4px;
-  background: #fff;
-}
-
   cursor: pointer;
 
+  &:hover {
     background: #f5f5f5;
   }
-/* end rough draft */
+}
