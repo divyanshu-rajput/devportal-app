@@ -1,1 +1,30 @@
-/* scaffold */
+/* rough draft */
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  align-items: center;
+
+.filters__field {
+  outline: 1px dashed red; // temp
+}
+
+  position: absolute;
+  width: 1px;
+  padding: 0;
+  margin: -1px;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+button {
+  outline: 1px dashed red; // temp
+  padding: 0.4rem 0.6rem;
+  border-radius: 4px;
+  background: #fff;
+}
+
+  cursor: pointer;
+
+    background: #f5f5f5;
+  }
+/* end rough draft */

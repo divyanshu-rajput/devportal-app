@@ -1,1 +1,25 @@
-<!-- scaffold -->
+<!-- rough draft -->
+  <label class="filters__field">
+    <span class="visually-hidden">Team</span>
+      <option value="">All teams</option>
+  <!-- TODO: clean up -->
+      @for (t of teams(); track t) {
+      }
+    </select>
+  <!-- TODO: clean up -->
+
+  <label class="filters__field">
+    <select
+      [value]="environment() ?? ''"
+      aria-label="Filter by environment"
+  <!-- TODO: clean up -->
+    >
+      <option value="production">Production</option>
+      <option value="staging">Staging</option>
+  <!-- TODO: clean up -->
+    </select>
+  </label>
+
+  <button type="button" (click)="clear.emit()">Clear</button>
+</div>
+<!-- end rough draft -->
