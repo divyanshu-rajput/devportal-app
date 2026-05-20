@@ -1,38 +1,50 @@
-/* rough draft */
+.card {
   display: block;
   padding: 1rem;
+  border: 1px solid #e0e0e0;
   border-radius: 8px;
   text-decoration: none;
+  color: inherit;
 }
 
+.card__top {
   display: flex;
   justify-content: space-between;
-}
-
-  display: flex;
   align-items: center;
 }
 
+.card__left {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.dot {
   width: 12px;
   height: 12px;
+  border-radius: 50%;
 }
 
+.card__desc {
   color: #666;
   font-size: 0.9rem;
-
-.card__stack {
-  outline: 1px dashed red; // temp
-  gap: 0.25rem;
-  flex-wrap: wrap;
 }
 
+.card__stack {
+  display: flex;
+  gap: 0.25rem;
+  flex-wrap: wrap;
+  margin: 0.5rem 0;
+}
+
+.chip {
   font-size: 0.75rem;
   padding: 0.1rem 0.5rem;
+  background: #ede7f6;
   border-radius: 12px;
 }
 
 .env {
-  outline: 1px dashed red; // temp
   font-size: 0.75rem;
+  text-transform: uppercase;
 }
-/* end rough draft */
