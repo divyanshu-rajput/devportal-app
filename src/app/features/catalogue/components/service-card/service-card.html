@@ -1,0 +1,16 @@
+<a class="card" [routerLink]="['/service', service().id]">
+  <div class="card__top">
+    <div class="card__left">
+      <span class="dot" [style.background]="health() | healthColor"></span>
+      <h3>{{ service().name }}</h3>
+    </div>
+    <span class="env env--{{ service().environment }}">{{ service().environment }}</span>
+  </div>
+  <p class="card__desc">{{ service().description }}</p>
+  <div class="card__stack">
+    @for (tech of service().techStack; track tech) {
+      <span class="chip">{{ tech }}</span>
+    }
+  </div>
+  <small>Team: {{ service().teamId }}</small>
+</a>
