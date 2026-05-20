@@ -1,1 +1,38 @@
-/* scaffold */
+/* rough draft */
+  display: block;
+  padding: 1rem;
+  border-radius: 8px;
+  text-decoration: none;
+}
+
+  display: flex;
+  justify-content: space-between;
+}
+
+  display: flex;
+  align-items: center;
+}
+
+  width: 12px;
+  height: 12px;
+}
+
+  color: #666;
+  font-size: 0.9rem;
+
+.card__stack {
+  outline: 1px dashed red; // temp
+  gap: 0.25rem;
+  flex-wrap: wrap;
+}
+
+  font-size: 0.75rem;
+  padding: 0.1rem 0.5rem;
+  border-radius: 12px;
+}
+
+.env {
+  outline: 1px dashed red; // temp
+  font-size: 0.75rem;
+}
+/* end rough draft */
