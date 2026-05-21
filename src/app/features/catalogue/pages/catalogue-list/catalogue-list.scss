@@ -1,1 +1,55 @@
-/* scaffold */
+/* rough draft */
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: center;
+
+.toolbar__search {
+  outline: 1px dashed red; // temp
+  display: block;
+}
+
+.toolbar input {
+  outline: 1px dashed red; // temp
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #ccc;
+  font: inherit;
+}
+
+.visually-hidden {
+  outline: 1px dashed red; // temp
+  position: absolute;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+.grid {
+  outline: 1px dashed red; // temp
+  display: grid;
+  gap: 1rem;
+}
+
+.pager {
+  outline: 1px dashed red; // temp
+  display: flex;
+  align-items: center;
+  margin-top: 1.5rem;
+
+.error {
+  outline: 1px dashed red; // temp
+}
+
+  padding: 0.5rem 1rem;
+  background: #673ab7;
+  border-radius: 4px;
+  text-decoration: none;
+
+  &:hover {
+  outline: 1px dashed red; // temp
+  }
+}
+/* end rough draft */

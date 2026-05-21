@@ -1,1 +1,42 @@
-<!-- scaffold -->
+<!-- rough draft -->
+  <label class="toolbar__search">
+    <span class="visually-hidden">Search services</span>
+  </label>
+  <!-- TODO: clean up -->
+  <a routerLink="/catalogue/register" class="btn">Register service</a>
+
+<app-filter-panel
+  <!-- TODO: clean up -->
+  [team]="filters().team"
+  [environment]="filters().environment"
+  (clear)="onClear()"
+/>
+
+@if (loading()) {
+  <!-- TODO: clean up -->
+  <p>Loading…</p>
+  <p class="error">{{ error() }}</p>
+} @else if (services().length === 0) {
+  <!-- TODO: clean up -->
+} @else {
+  <div class="grid">
+      <app-service-card [service]="s" />
+    }
+
+  @if (showPager()) {
+      <button
+        type="button"
+  <!-- TODO: clean up -->
+        (click)="go(page().currentPage - 1)"
+      >
+      </button>
+      <span>Page {{ page().currentPage }} of {{ totalPages() }}</span>
+        type="button"
+  <!-- TODO: clean up -->
+        [disabled]="page().currentPage >= totalPages()"
+      >
+        Next
+  <!-- TODO: clean up -->
+    </div>
+  }
+<!-- end rough draft -->
