@@ -1,55 +1,63 @@
-/* rough draft */
+.toolbar {
   display: flex;
   justify-content: space-between;
+  margin-bottom: 1rem;
   gap: 1rem;
   align-items: center;
+}
 
 .toolbar__search {
-  outline: 1px dashed red; // temp
+  flex: 1;
   display: block;
 }
 
 .toolbar input {
-  outline: 1px dashed red; // temp
   width: 100%;
+  box-sizing: border-box;
   padding: 0.5rem 0.75rem;
   border: 1px solid #ccc;
+  border-radius: 4px;
   font: inherit;
 }
 
 .visually-hidden {
-  outline: 1px dashed red; // temp
   position: absolute;
+  width: 1px;
   height: 1px;
   padding: 0;
+  margin: -1px;
   overflow: hidden;
   clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
   border: 0;
 }
 
 .grid {
-  outline: 1px dashed red; // temp
   display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
   gap: 1rem;
 }
 
 .pager {
-  outline: 1px dashed red; // temp
   display: flex;
+  gap: 1rem;
   align-items: center;
   margin-top: 1.5rem;
+}
 
 .error {
-  outline: 1px dashed red; // temp
+  color: #c62828;
 }
 
+.btn {
   padding: 0.5rem 1rem;
   background: #673ab7;
+  color: #fff;
   border-radius: 4px;
   text-decoration: none;
+  white-space: nowrap;
 
   &:hover {
-  outline: 1px dashed red; // temp
+    background: #5e35b1;
   }
 }
-/* end rough draft */

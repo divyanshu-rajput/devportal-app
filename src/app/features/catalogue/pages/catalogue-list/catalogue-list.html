@@ -1,42 +1,49 @@
-<!-- rough draft -->
+<div class="toolbar">
   <label class="toolbar__search">
     <span class="visually-hidden">Search services</span>
+    <input [formControl]="search" type="search" placeholder="Search services…" />
   </label>
-  <!-- TODO: clean up -->
   <a routerLink="/catalogue/register" class="btn">Register service</a>
+</div>
 
 <app-filter-panel
-  <!-- TODO: clean up -->
+  [teams]="teams()"
   [team]="filters().team"
   [environment]="filters().environment"
+  (filterChange)="onFilter($event)"
   (clear)="onClear()"
 />
 
 @if (loading()) {
-  <!-- TODO: clean up -->
   <p>Loading…</p>
+} @else if (error()) {
   <p class="error">{{ error() }}</p>
 } @else if (services().length === 0) {
-  <!-- TODO: clean up -->
+  <p>No services match.</p>
 } @else {
   <div class="grid">
+    @for (s of services(); track s.id) {
       <app-service-card [service]="s" />
     }
+  </div>
 
   @if (showPager()) {
+    <div class="pager">
       <button
         type="button"
-  <!-- TODO: clean up -->
+        [disabled]="page().currentPage === 1"
         (click)="go(page().currentPage - 1)"
       >
+        Prev
       </button>
       <span>Page {{ page().currentPage }} of {{ totalPages() }}</span>
+      <button
         type="button"
-  <!-- TODO: clean up -->
         [disabled]="page().currentPage >= totalPages()"
+        (click)="go(page().currentPage + 1)"
       >
         Next
-  <!-- TODO: clean up -->
+      </button>
     </div>
   }
-<!-- end rough draft -->
+}
