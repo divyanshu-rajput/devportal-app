@@ -1,4 +1,3 @@
-// rough draft — still wiring this up
 import { Component, inject, signal } from '@angular/core';
 import { Store } from '@ngrx/store';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
@@ -7,48 +6,56 @@ import { AuthService } from '../../../../core/services/auth';
 import { CatalogueActions } from '../../../../store/catalogue/catalogue.actions';
 import { Environment } from '../../../../shared/models/service.model';
 
-  selector: 'app-service-register',  // rough
+@Component({
+  selector: 'app-service-register',
   imports: [ReactiveFormsModule, RouterLink],
   templateUrl: './service-register.html',
+  styleUrl: './service-register.scss',
 })
 export class ServiceRegister {
-  private fb = inject(FormBuilder);  // rough
+  private fb = inject(FormBuilder);
+  private store = inject(Store);
   private auth = inject(AuthService);
 
   readonly error = signal<string | null>(null);
 
-  readonly form = this.fb.nonNullable.group({  // rough
+  readonly form = this.fb.nonNullable.group({
     name: ['', Validators.required],
     description: [''],
+    teamId: ['', Validators.required],
     environment: ['development' as Environment, Validators.required],
     techStackRaw: [''],
-  });  // rough
+  });
 
   submit(): void {
-    if (this.form.invalid) {  // rough
+    if (this.form.invalid) {
       this.form.markAllAsTouched();
-    }  // rough
+      return;
+    }
 
     const ownerId = this.auth.firebaseUid;
+    if (!ownerId) {
       this.error.set('You must be signed in to register a service.');
       return;
-    }  // rough
+    }
 
     this.error.set(null);
-    const v = this.form.getRawValue();  // rough
+    const v = this.form.getRawValue();
     this.store.dispatch(
-        service: {  // rough
+      CatalogueActions.registerService({
+        service: {
           name: v.name.trim(),
           description: v.description.trim(),
+          teamId: v.teamId.trim(),
           environment: v.environment,
           techStack: v.techStackRaw
-            .split(',')  // rough
+            .split(',')
+            .map(t => t.trim())
             .filter(Boolean),
-          ownerId,  // rough
+          ownerId,
           dependencies: [],
-      }),  // rough
+        },
+      }),
     );
   }
-
-// TEMP scratch — delete after polish
-const __WIP_FLAG__ = true;
+}
