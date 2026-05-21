@@ -1,1 +1,46 @@
-<!-- scaffold -->
+<!-- rough draft -->
+  <header class="head">
+    <h1>{{ s.name }}</h1>
+    <span>{{ status() }}</span>
+  <!-- TODO: clean up -->
+  </header>
+  <div class="meta">
+    <span>Team: {{ s.teamId || '—' }}</span>
+  <!-- TODO: clean up -->
+    @if (s.version) {
+      <span>v{{ s.version }}</span>
+    @if (s.techStack.length) {
+      <span>Tech: {{ s.techStack.join(', ') }}</span>
+  </div>
+  <!-- TODO: clean up -->
+
+  @if (s.dependencies.length) {
+    <ul>
+  <!-- TODO: clean up -->
+        <li>{{ d }}</li>
+      }
+  } @else {
+    <app-empty-state message="No dependencies." />
+
+  <h2>Recent pipelines</h2>
+    @for (p of pipelines(); track p.id) {
+      <app-pipeline-card [pipeline]="p" />
+  <!-- TODO: clean up -->
+  } @else {
+    <app-empty-state message="No pipeline runs." />
+
+  <h2>Incidents</h2>
+    @for (i of incidents(); track i.id) {
+  <!-- TODO: clean up -->
+      <div class="incident incident--{{ i.severity }}">
+        <p>{{ i.description }}</p>
+      </div>
+  <!-- TODO: clean up -->
+  } @else {
+    <app-empty-state message="No incidents." />
+} @else if (loading()) {
+  <p>Loading service…</p>
+  <app-empty-state message="Service not found." />
+  <!-- TODO: clean up -->
+}
+<!-- end rough draft -->
