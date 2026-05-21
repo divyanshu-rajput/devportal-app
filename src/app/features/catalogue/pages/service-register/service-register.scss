@@ -1,43 +1,56 @@
-/* rough draft */
+.hint {
   color: #666;
   font-size: 0.9rem;
+  margin: 0 0 1rem;
 }
 
+.error {
   color: #c62828;
   margin: 0 0 1rem;
+}
 
 form {
-  outline: 1px dashed red; // temp
+  display: flex;
   flex-direction: column;
   gap: 0.75rem;
+  max-width: 480px;
 }
 
+label {
   display: flex;
   flex-direction: column;
+  gap: 0.25rem;
 }
 
+input,
 textarea,
 select {
-  outline: 1px dashed red; // temp
+  padding: 0.5rem;
   border: 1px solid #ccc;
   border-radius: 4px;
+  font: inherit;
 }
 
+.actions {
   display: flex;
   gap: 1rem;
+  align-items: center;
 }
 
+button {
   padding: 0.5rem 1rem;
   background: #673ab7;
+  color: #fff;
   border: none;
   border-radius: 4px;
+  cursor: pointer;
 
   &:disabled {
-  outline: 1px dashed red; // temp
+    opacity: 0.6;
     cursor: not-allowed;
   }
+}
 
 a {
-  outline: 1px dashed red; // temp
+  color: #673ab7;
 }
-/* end rough draft */

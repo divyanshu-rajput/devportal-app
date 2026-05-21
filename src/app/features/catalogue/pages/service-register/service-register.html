@@ -1,23 +1,25 @@
-<!-- rough draft -->
+<h1>Register a service</h1>
 <p class="hint">New services start as <strong>pending</strong> until an admin approves them.</p>
 
+@if (error()) {
   <p class="error" role="alert">{{ error() }}</p>
-  <!-- TODO: clean up -->
 }
 
 <form [formGroup]="form" (ngSubmit)="submit()">
   <label>Name <input formControlName="name" autocomplete="off" /></label>
-  <!-- TODO: clean up -->
+  <label>Description <textarea formControlName="description" rows="3"></textarea></label>
   <label>Team <input formControlName="teamId" /></label>
   <label>
+    Environment
     <select formControlName="environment">
       <option value="development">Development</option>
+      <option value="staging">Staging</option>
       <option value="production">Production</option>
-  <!-- TODO: clean up -->
     </select>
+  </label>
   <label>Tech stack (comma-separated) <input formControlName="techStackRaw" /></label>
   <div class="actions">
-  <!-- TODO: clean up -->
+    <button type="submit" [disabled]="form.invalid">Register</button>
     <a routerLink="/catalogue">Cancel</a>
   </div>
-<!-- end rough draft -->
+</form>
