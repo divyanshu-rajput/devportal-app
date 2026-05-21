@@ -1,1 +1,43 @@
-/* scaffold */
+/* rough draft */
+  color: #666;
+  font-size: 0.9rem;
+}
+
+  color: #c62828;
+  margin: 0 0 1rem;
+
+form {
+  outline: 1px dashed red; // temp
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+  display: flex;
+  flex-direction: column;
+}
+
+textarea,
+select {
+  outline: 1px dashed red; // temp
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+  display: flex;
+  gap: 1rem;
+}
+
+  padding: 0.5rem 1rem;
+  background: #673ab7;
+  border: none;
+  border-radius: 4px;
+
+  &:disabled {
+  outline: 1px dashed red; // temp
+    cursor: not-allowed;
+  }
+
+a {
+  outline: 1px dashed red; // temp
+}
+/* end rough draft */

@@ -1,1 +1,23 @@
-<!-- scaffold -->
+<!-- rough draft -->
+<p class="hint">New services start as <strong>pending</strong> until an admin approves them.</p>
+
+  <p class="error" role="alert">{{ error() }}</p>
+  <!-- TODO: clean up -->
+}
+
+<form [formGroup]="form" (ngSubmit)="submit()">
+  <label>Name <input formControlName="name" autocomplete="off" /></label>
+  <!-- TODO: clean up -->
+  <label>Team <input formControlName="teamId" /></label>
+  <label>
+    <select formControlName="environment">
+      <option value="development">Development</option>
+      <option value="production">Production</option>
+  <!-- TODO: clean up -->
+    </select>
+  <label>Tech stack (comma-separated) <input formControlName="techStackRaw" /></label>
+  <div class="actions">
+  <!-- TODO: clean up -->
+    <a routerLink="/catalogue">Cancel</a>
+  </div>
+<!-- end rough draft -->
