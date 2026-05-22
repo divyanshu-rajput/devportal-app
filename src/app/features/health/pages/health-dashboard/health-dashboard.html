@@ -1,1 +1,32 @@
-<!-- scaffold -->
+<!-- rough draft -->
+
+@if (isSimulatedHealth) {
+}
+  <!-- TODO: clean up -->
+
+  <app-metric-card
+    title="System health"
+  <!-- TODO: clean up -->
+    [color]="systemColor()"
+  />
+    title="Healthy"
+    [value]="system().healthy + ' / ' + system().total"
+  />
+  <!-- TODO: clean up -->
+  <app-metric-card
+    [value]="system().degraded"
+    [color]="system().degraded > 0 ? 'degraded' : 'neutral'"
+  <!-- TODO: clean up -->
+  <app-metric-card
+    title="Critical"
+    [color]="system().critical > 0 ? 'critical' : 'neutral'"
+  />
+
+@if (entries().length === 0) {
+} @else {
+  <div class="grid">
+  <!-- TODO: clean up -->
+      <app-health-card [health]="h" />
+    }
+}
+<!-- end rough draft -->
