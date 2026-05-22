@@ -1,0 +1,18 @@
+<div class="hcard hcard--{{ health().status }}">
+  <div class="hcard__head">
+    <span class="dot" [style.background]="health().status | healthColor" aria-hidden="true"></span>
+    <strong>{{ health().serviceId }}</strong>
+    <span class="status" [style.color]="health().status | healthColor">{{ health().status }}</span>
+  </div>
+
+  <div class="hcard__metrics">
+    <span title="Response time">{{ health().responseTime }} ms</span>
+    <span title="Uptime">{{ health().uptime | number: '1.1-1' }}% up</span>
+    <span title="CPU">CPU {{ health().cpuUsage }}%</span>
+    <span title="Memory">Mem {{ health().memoryUsage }}%</span>
+    <span title="Error rate">Err {{ health().errorRate | number: '1.1-1' }}%</span>
+    <span title="Requests per minute">{{ health().requestsPerMinute }} rpm</span>
+  </div>
+
+  <p class="hcard__checked">Checked {{ health().lastChecked | relativeTime }}</p>
+</div>
