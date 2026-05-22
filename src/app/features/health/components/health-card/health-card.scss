@@ -1,1 +1,47 @@
-/* scaffold */
+/* rough draft */
+  padding: 0.75rem 1rem;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  background: #fff;
+
+.hcard--healthy {
+  outline: 1px dashed red; // temp
+}
+
+  border-left-color: #ff9800;
+}
+
+.hcard--critical {
+  outline: 1px dashed red; // temp
+  border-left-color: #f44336;
+
+.hcard--unknown {
+  outline: 1px dashed red; // temp
+}
+
+  display: flex;
+  align-items: center;
+}
+
+  width: 10px;
+  height: 10px;
+  flex-shrink: 0;
+}
+
+.status {
+  outline: 1px dashed red; // temp
+  margin-left: auto;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+  display: flex;
+  gap: 0.75rem 1rem;
+  margin-top: 0.5rem;
+  font-size: 0.85rem;
+}
+
+  margin: 0.5rem 0 0;
+  font-size: 0.75rem;
+}
+/* end rough draft */
