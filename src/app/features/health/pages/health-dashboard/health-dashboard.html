@@ -1,32 +1,38 @@
-<!-- rough draft -->
+<h1>System health</h1>
 
 @if (isSimulatedHealth) {
+  <p class="hint">Health metrics are simulated in development (in-memory, every 30s).</p>
 }
-  <!-- TODO: clean up -->
 
+<div class="overview">
   <app-metric-card
     title="System health"
-  <!-- TODO: clean up -->
+    [value]="system().percentage + '%'"
     [color]="systemColor()"
   />
+  <app-metric-card
     title="Healthy"
     [value]="system().healthy + ' / ' + system().total"
+    [color]="system().healthy === system().total && system().total > 0 ? 'healthy' : 'neutral'"
   />
-  <!-- TODO: clean up -->
   <app-metric-card
+    title="Degraded"
     [value]="system().degraded"
     [color]="system().degraded > 0 ? 'degraded' : 'neutral'"
-  <!-- TODO: clean up -->
+  />
   <app-metric-card
     title="Critical"
+    [value]="system().critical"
     [color]="system().critical > 0 ? 'critical' : 'neutral'"
   />
+</div>
 
 @if (entries().length === 0) {
+  <p class="empty">Waiting for the first health sample…</p>
 } @else {
   <div class="grid">
-  <!-- TODO: clean up -->
+    @for (h of entries(); track h.serviceId) {
       <app-health-card [health]="h" />
     }
+  </div>
 }
-<!-- end rough draft -->
