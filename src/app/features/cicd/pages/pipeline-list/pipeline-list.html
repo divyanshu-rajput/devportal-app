@@ -1,0 +1,12 @@
+<h1>CI/CD pipelines</h1>
+<p class="hint">Recent pipeline runs from Firestore. Stage times drive the total (skipped stages are excluded).</p>
+
+@if (pipelines().length === 0) {
+  <app-empty-state message="No pipeline runs yet." />
+} @else {
+  <div class="list">
+    @for (p of pipelines(); track p.id) {
+      <app-pipeline-card [pipeline]="p" />
+    }
+  </div>
+}
