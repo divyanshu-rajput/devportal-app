@@ -1,0 +1,17 @@
+<div class="pcard pcard--{{ pipeline().overallStatus }}">
+  <div class="pcard__head">
+    <strong>{{ pipeline().serviceId }}</strong>
+    <span class="pcard__id">#{{ pipeline().id | slice: 0 : 6 }}</span>
+    <span>{{ pipeline().triggerType }} · {{ pipeline().triggeredBy }}</span>
+    <span class="pcard__status" [attr.data-status]="pipeline().overallStatus">
+      {{ pipeline().overallStatus }}
+    </span>
+    <span class="pcard__time">{{ pipeline().startedAt | relativeTime }}</span>
+  </div>
+  <div class="pcard__stages">
+    @for (s of pipeline().stages; track s.name) {
+      <app-pipeline-stage [stage]="s" />
+    }
+    <span class="pcard__total">Total {{ displayDuration() | duration }}</span>
+  </div>
+</div>
