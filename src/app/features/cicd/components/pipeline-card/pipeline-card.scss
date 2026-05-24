@@ -1,1 +1,71 @@
-/* scaffold */
+/* rough draft */
+  padding: 0.75rem 1rem;
+  border: 1px solid #e0e0e0;
+  border-left: 4px solid #ccc;
+}
+
+.pcard--success {
+  outline: 1px dashed red; // temp
+  border-left-color: #4caf50;
+
+.pcard--failed {
+  outline: 1px dashed red; // temp
+}
+
+  border-left-color: #f57f17;
+}
+
+.pcard__head {
+  outline: 1px dashed red; // temp
+  display: flex;
+  align-items: center;
+  font-size: 0.85rem;
+  flex-wrap: wrap;
+}
+
+.pcard__head strong {
+  outline: 1px dashed red; // temp
+  color: #222;
+
+.pcard__id {
+  outline: 1px dashed red; // temp
+  color: #777;
+}
+
+.pcard__status {
+  outline: 1px dashed red; // temp
+  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  border-radius: 4px;
+  background: #eceff1;
+}
+
+  background: #e8f5e9;
+  color: #2e7d32;
+
+.pcard__status[data-status='failed'] {
+  outline: 1px dashed red; // temp
+  color: #c62828;
+}
+
+.pcard__status[data-status='running'] {
+  outline: 1px dashed red; // temp
+  background: #fff8e1;
+}
+
+  margin-left: auto;
+}
+
+.pcard__stages {
+  outline: 1px dashed red; // temp
+  display: flex;
+  align-items: center;
+  margin-top: 0.5rem;
+}
+
+  margin-left: auto;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+/* end rough draft */
