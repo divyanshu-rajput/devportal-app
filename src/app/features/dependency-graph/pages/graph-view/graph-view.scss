@@ -1,31 +1,37 @@
-/* rough draft */
+.toolbar {
   display: flex;
   gap: 0.5rem;
+  align-items: center;
   margin-bottom: 0.5rem;
 }
 
 .toolbar button {
-  outline: 1px dashed red; // temp
   min-width: 32px;
+  height: 32px;
   cursor: pointer;
 }
 
 .legend {
-  outline: 1px dashed red; // temp
   margin-left: auto;
+  display: flex;
   gap: 0.75rem;
   align-items: center;
+  font-size: 0.8rem;
 }
 
+.legend i {
   display: inline-block;
   width: 10px;
+  height: 10px;
   border-radius: 50%;
   margin-right: 0.25rem;
+}
 
 .graph {
-  outline: 1px dashed red; // temp
+  width: 100%;
   height: 600px;
   border: 1px solid #e0e0e0;
+  border-radius: 8px;
   overflow: hidden;
   background: #fafafa;
-/* end rough draft */
+}
