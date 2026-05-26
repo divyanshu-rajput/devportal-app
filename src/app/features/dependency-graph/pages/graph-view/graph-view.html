@@ -1,0 +1,12 @@
+<div class="toolbar">
+  <button type="button" (click)="zoomBy(1.3)" aria-label="Zoom in">＋</button>
+  <button type="button" (click)="zoomBy(0.7)" aria-label="Zoom out">－</button>
+  <button type="button" (click)="resetView()">Fit</button>
+  <span class="legend">
+    <i style="background: #4caf50"></i> healthy
+    <i style="background: #ff9800"></i> degraded
+    <i style="background: #f44336"></i> critical
+    <i style="background: #9e9e9e"></i> unknown
+  </span>
+</div>
+<svg #svg class="graph" role="img" aria-label="Service dependency graph"></svg>
