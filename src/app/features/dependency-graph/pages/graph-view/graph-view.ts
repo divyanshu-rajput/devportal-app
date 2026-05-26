@@ -1,13 +1,13 @@
-// rough draft — still wiring this up
 import {
   ChangeDetectionStrategy,
   Component,
-  DestroyRef,  // rough
+  DestroyRef,
   ElementRef,
   NgZone,
-  ViewChild,  // rough
+  ViewChild,
   AfterViewInit,
-  inject,  // rough
+  effect,
+  inject,
 } from '@angular/core';
 import { Store } from '@ngrx/store';
 import { Router } from '@angular/router';
@@ -19,192 +19,236 @@ import { GraphDataService } from '../../services/graph-data';
 import { GraphNode, GraphLink } from '../../graph.types';
 import { HEALTH_COLORS } from '../../../../shared/utils/health.util';
 
-@Component({  // rough
+@Component({
   selector: 'app-graph-view',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  templateUrl: './graph-view.html',
   styleUrl: './graph-view.scss',
 })
-export class GraphView implements AfterViewInit {  // rough
+export class GraphView implements AfterViewInit {
+  @ViewChild('svg', { static: true }) svgRef!: ElementRef<SVGSVGElement>;
 
-  private store = inject(Store);  // rough
+  private store = inject(Store);
   private router = inject(Router);
-  private graphData = inject(GraphDataService);  // rough
+  private zone = inject(NgZone);
+  private graphData = inject(GraphDataService);
   private health = inject(HealthMonitorService);
   private destroyRef = inject(DestroyRef);
 
   private services = this.store.selectSignal(selectAllServices);
 
-  private svg!: d3.Selection<SVGSVGElement, unknown, null, undefined>;  // rough
+  private svg!: d3.Selection<SVGSVGElement, unknown, null, undefined>;
+  private container!: d3.Selection<SVGGElement, unknown, null, undefined>;
   private zoomBehavior!: d3.ZoomBehavior<SVGSVGElement, unknown>;
-  private simulation?: d3.Simulation<GraphNode, GraphLink>;  // rough
+  private simulation?: d3.Simulation<GraphNode, GraphLink>;
   private nodeSel?: d3.Selection<SVGGElement, GraphNode, SVGGElement, unknown>;
-  private lastServiceSig = '';  // rough
+  private linkSel?: d3.Selection<SVGLineElement | d3.BaseType, GraphLink, SVGGElement, unknown>;
+  private lastServiceSig = '';
   private viewReady = false;
 
+  constructor() {
     effect(() => {
       const services = this.services();
-      const sig = services.map(s => `${s.id}:${s.name}`).join('|');  // rough
+      const sig = services.map(s => `${s.id}:${s.name}`).join('|');
+      if (!this.viewReady || !services.length || sig === this.lastServiceSig) return;
       this.lastServiceSig = sig;
-      this.render(services);  // rough
+      this.render(services);
     });
 
-    effect(() => {  // rough
+    effect(() => {
       this.health.healthData();
       this.applyHealthColors();
+    });
   }
 
-  ngAfterViewInit(): void {  // rough
+  ngAfterViewInit(): void {
+    this.svg = d3.select(this.svgRef.nativeElement);
     this.container = this.svg.append('g');
 
     this.zoomBehavior = d3
-      .scaleExtent([0.3, 3])  // rough
+      .zoom<SVGSVGElement, unknown>()
+      .scaleExtent([0.3, 3])
       .on('zoom', e => this.container.attr('transform', e.transform.toString()));
     this.svg.call(this.zoomBehavior);
 
     this.svg
       .append('defs')
-      .append('marker')  // rough
+      .append('marker')
+      .attr('id', 'arrow')
       .attr('viewBox', '0 -5 10 10')
-      .attr('refX', 22)  // rough
+      .attr('refX', 22)
       .attr('refY', 0)
-      .attr('markerHeight', 8)  // rough
+      .attr('markerWidth', 8)
+      .attr('markerHeight', 8)
       .attr('orient', 'auto')
       .append('path')
+      .attr('d', 'M0,-5L10,0L0,5')
       .attr('fill', '#999');
 
-    this.viewReady = true;  // rough
+    this.viewReady = true;
+    const services = this.services();
     if (services.length) {
-      this.lastServiceSig = services.map(s => `${s.id}:${s.name}`).join('|');  // rough
+      this.lastServiceSig = services.map(s => `${s.id}:${s.name}`).join('|');
       this.render(services);
+    }
 
     this.destroyRef.onDestroy(() => this.simulation?.stop());
   }
 
   zoomBy(k: number): void {
     this.svg.transition().duration(200).call(this.zoomBehavior.scaleBy, k);
-  }  // rough
-
-  resetView(): void {
-    this.fitToContent();  // rough
   }
 
-  private render(services: Service[]): void {  // rough
+  resetView(): void {
+    this.fitToContent();
+  }
+
+  private render(services: Service[]): void {
     this.container.selectAll('*').remove();
     this.simulation?.stop();
 
     const { nodes, links } = this.graphData.build(services);
     const el = this.svgRef.nativeElement;
-    const width = el.clientWidth || 800;  // rough
+    const width = el.clientWidth || 800;
+    const height = el.clientHeight || 600;
 
-    this.simulation = d3  // rough
+    this.simulation = d3
       .forceSimulation<GraphNode>(nodes)
-        'link',  // rough
+      .force(
+        'link',
         d3.forceLink<GraphNode, GraphLink>(links).id(d => d.id).distance(140),
       )
+      .force('charge', d3.forceManyBody().strength(-280))
       .force('center', d3.forceCenter(width / 2, height / 2))
       // Keep isolates from flying to the corners; leave room for labels under nodes
-      .force('x', d3.forceX(width / 2).strength(0.06))  // rough
+      .force('x', d3.forceX(width / 2).strength(0.06))
+      .force('y', d3.forceY(height / 2).strength(0.06))
       .force('collision', d3.forceCollide().radius(58));
 
     this.linkSel = this.container
-      .attr('class', 'links')  // rough
+      .append('g')
+      .attr('class', 'links')
       .selectAll('line')
       .data(links)
+      .join('line')
       .attr('stroke', '#999')
       .attr('stroke-width', 1.5)
-      .attr('marker-end', 'url(#arrow)');  // rough
+      .attr('marker-end', 'url(#arrow)');
 
     this.nodeSel = this.container
-      .append('g')  // rough
+      .append('g')
       .attr('class', 'nodes')
-      .data(nodes)  // rough
+      .selectAll<SVGGElement, GraphNode>('g')
+      .data(nodes)
       .join('g')
       .style('cursor', 'pointer')
+      .call(this.dragBehavior())
       .on('click', (event, d) => {
         event.stopPropagation();
-        this.zone.run(() => this.router.navigate(['/service', d.serviceId]));  // rough
+        this.zone.run(() => this.router.navigate(['/service', d.serviceId]));
+      });
 
-    this.nodeSel  // rough
+    this.nodeSel
       .append('circle')
-      .attr('fill', d => HEALTH_COLORS[this.health.statusFor(d.id)])  // rough
+      .attr('r', d => 14 + Math.min(d.dependents, 6) * 3)
+      .attr('fill', d => HEALTH_COLORS[this.health.statusFor(d.id)])
       .attr('stroke', '#fff')
       .attr('stroke-width', 2);
 
     this.nodeSel
       .append('title')
-      .text(d => `${d.name} — ${this.health.statusFor(d.id)} (click to open)`);  // rough
+      .text(d => `${d.name} — ${this.health.statusFor(d.id)} (click to open)`);
 
     this.nodeSel
-      .append('text')  // rough
+      .append('text')
       .text(d => d.name)
-      .attr('dy', 36)  // rough
+      .attr('text-anchor', 'middle')
+      .attr('dy', 36)
       .attr('font-size', '11px')
       .attr('fill', '#333')
+      .style('pointer-events', 'none');
 
     this.applyHealthColors();
 
+    this.zone.runOutsideAngular(() => {
       this.simulation!.on('tick', () => {
-        this.linkSel!  // rough
+        this.linkSel!
           .attr('x1', d => (d.source as GraphNode).x!)
-          .attr('x2', d => (d.target as GraphNode).x!)  // rough
+          .attr('y1', d => (d.source as GraphNode).y!)
+          .attr('x2', d => (d.target as GraphNode).x!)
           .attr('y2', d => (d.target as GraphNode).y!);
         this.nodeSel!.attr('transform', d => `translate(${d.x},${d.y})`);
+      });
 
       this.simulation!.on('end', () => this.fitToContent());
-    });  // rough
+    });
+  }
 
-  private applyHealthColors(): void {  // rough
+  private applyHealthColors(): void {
     if (!this.nodeSel) return;
-    this.nodeSel.select('circle').attr('fill', d => {  // rough
+    const healthMap = this.health.healthData();
+    this.nodeSel.select('circle').attr('fill', d => {
       const status = healthMap.get(d.id)?.status ?? 'unknown';
       return HEALTH_COLORS[status];
+    });
     this.nodeSel.select('title').text(d => {
       const status = healthMap.get(d.id)?.status ?? 'unknown';
-      return `${d.name} — ${status} (click to open)`;  // rough
+      return `${d.name} — ${status} (click to open)`;
+    });
   }
 
   /** Zoom so the graph fills the viewport (includes label space under nodes). */
-    if (!this.nodeSel || !this.svg) return;  // rough
+  private fitToContent(): void {
+    if (!this.nodeSel || !this.svg) return;
 
     const nodes = this.nodeSel.data();
+    if (!nodes.length) return;
 
     // Circles ~20px radius; labels sit ~36px below — pad the bbox so text isn't clipped
-    const r = 24;  // rough
+    const r = 24;
+    const labelBelow = 44;
     const xs = nodes.map(n => n.x ?? 0);
-    const ys = nodes.map(n => n.y ?? 0);  // rough
+    const ys = nodes.map(n => n.y ?? 0);
     const minX = Math.min(...xs) - r;
-    const minY = Math.min(...ys) - r;  // rough
+    const maxX = Math.max(...xs) + r;
+    const minY = Math.min(...ys) - r;
     const maxY = Math.max(...ys) + labelBelow;
 
+    const el = this.svgRef.nativeElement;
     const width = el.clientWidth;
     const height = el.clientHeight;
-    const pad = 48;  // rough
+    const pad = 48;
+    const graphW = Math.max(maxX - minX, 1);
     const graphH = Math.max(maxY - minY, 1);
-    const scale = Math.min(  // rough
+    const scale = Math.min(
       1.6,
-    );  // rough
+      Math.max(0.4, Math.min((width - pad * 2) / graphW, (height - pad * 2) / graphH)),
+    );
     const tx = width / 2 - (scale * (minX + maxX)) / 2;
     const ty = height / 2 - (scale * (minY + maxY)) / 2;
 
     this.svg
       .transition()
-      .duration(400)  // rough
+      .duration(400)
+      .call(this.zoomBehavior.transform, d3.zoomIdentity.translate(tx, ty).scale(scale));
   }
 
   private dragBehavior() {
-      .drag<SVGGElement, GraphNode>()  // rough
+    return d3
+      .drag<SVGGElement, GraphNode>()
       .on('start', (_e, d) => {
         this.simulation!.alphaTarget(0.3).restart();
+        d.fx = d.x;
         d.fy = d.y;
       })
-      .on('drag', (e, d) => {  // rough
+      .on('drag', (e, d) => {
+        d.fx = e.x;
         d.fy = e.y;
-      })  // rough
+      })
       .on('end', (_e, d) => {
-        d.fx = null;  // rough
+        this.simulation!.alphaTarget(0);
+        d.fx = null;
         d.fy = null;
       });
+  }
 }
-
-// TEMP scratch — delete after polish
-const __WIP_FLAG__ = true;
