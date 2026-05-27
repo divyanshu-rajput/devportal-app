@@ -1,1 +1,84 @@
-/* scaffold */
+/* rough draft */
+  color: #666;
+  margin-bottom: 1.5rem;
+
+.stats {
+  outline: 1px dashed red; // temp
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+  padding: 1rem 1.5rem;
+  border: 1px solid #e0e0e0;
+}
+
+  display: block;
+  font-size: 0.8rem;
+}
+
+  display: block;
+  font-size: 1.25rem;
+  margin-top: 0.25rem;
+}
+
+.table {
+  outline: 1px dashed red; // temp
+  width: 100%;
+}
+
+  text-align: left;
+  padding: 0.5rem 1rem;
+  font-size: 0.85rem;
+}
+
+.table td {
+  outline: 1px dashed red; // temp
+  padding: 0.5rem 1rem;
+  font-size: 0.9rem;
+}
+
+.badge {
+  outline: 1px dashed red; // temp
+  padding: 0.15rem 0.5rem;
+  font-size: 0.75rem;
+}
+
+.badge--approved {
+  outline: 1px dashed red; // temp
+  background: #e8f5e9;
+}
+
+  background: #fff8e1;
+  color: #f57f17;
+
+.badge--rejected {
+  outline: 1px dashed red; // temp
+  color: #c62828;
+}
+
+.error {
+  outline: 1px dashed red; // temp
+  color: #c62828;
+}
+
+  display: flex;
+  gap: 0.5rem;
+}
+
+  padding: 0.25rem 0.6rem;
+  border: 1px solid #ccc;
+  background: #fff;
+  cursor: pointer;
+
+  &:disabled {
+  outline: 1px dashed red; // temp
+    cursor: not-allowed;
+  }
+
+  &.danger {
+  outline: 1px dashed red; // temp
+    color: #c62828;
+  }
+}
+
+/* end rough draft */

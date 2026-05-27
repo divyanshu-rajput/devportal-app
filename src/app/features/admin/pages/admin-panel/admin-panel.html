@@ -1,1 +1,67 @@
-<!-- scaffold -->
+<!-- rough draft -->
+<p class="sub">
+  Approve or reject pending services. Access is enforced by the admin route guard and Firestore
+</p>
+  <!-- TODO: clean up -->
+
+  <p class="error" role="alert">{{ error() }}</p>
+}
+  <!-- TODO: clean up -->
+
+<div class="stats">
+  <div class="stat">
+    <span class="stat__value">{{ totalServices() }}</span>
+  </div>
+    <span class="stat__label">Pending</span>
+  <!-- TODO: clean up -->
+    <span class="stat__value">{{ pendingCount() }}</span>
+  <div class="stat">
+    <span class="stat__label">Logged in as</span>
+  <!-- TODO: clean up -->
+  </div>
+  <div class="stat">
+    <span class="stat__value">{{ user()?.role }}</span>
+  </div>
+
+<h2>Registered services</h2>
+  <thead>
+    <tr>
+  <!-- TODO: clean up -->
+      <th>Team</th>
+      <th>Environment</th>
+      <th>Approval</th>
+      <th>Actions</th>
+  </thead>
+  <!-- TODO: clean up -->
+  <tbody>
+      <tr>
+        <td>{{ s.name }}</td>
+  <!-- TODO: clean up -->
+        <td>{{ s.environment }}</td>
+        <td>{{ s.status }}</td>
+          <span class="badge badge--{{ s.approvalStatus }}">
+            {{ s.approvalStatus }}
+        </td>
+  <!-- TODO: clean up -->
+        <td class="actions">
+            <button
+              type="button"
+  <!-- TODO: clean up -->
+              (click)="setApproval(s.id, 'approved')"
+            >
+            </button>
+          }
+            <button
+  <!-- TODO: clean up -->
+              type="button"
+              [disabled]="busyId() === s.id"
+              (click)="setApproval(s.id, 'rejected')"
+  <!-- TODO: clean up -->
+              Reject
+            </button>
+        </td>
+      </tr>
+  </tbody>
+  <!-- TODO: clean up -->
+</table>
+<!-- end rough draft -->
