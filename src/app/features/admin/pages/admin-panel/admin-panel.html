@@ -1,67 +1,78 @@
-<!-- rough draft -->
+<h1>Admin Panel</h1>
 <p class="sub">
   Approve or reject pending services. Access is enforced by the admin route guard and Firestore
+  rules (only admins may change approval).
 </p>
-  <!-- TODO: clean up -->
 
+@if (error()) {
   <p class="error" role="alert">{{ error() }}</p>
 }
-  <!-- TODO: clean up -->
 
 <div class="stats">
   <div class="stat">
+    <span class="stat__label">Total services</span>
     <span class="stat__value">{{ totalServices() }}</span>
   </div>
+  <div class="stat">
     <span class="stat__label">Pending</span>
-  <!-- TODO: clean up -->
     <span class="stat__value">{{ pendingCount() }}</span>
+  </div>
   <div class="stat">
     <span class="stat__label">Logged in as</span>
-  <!-- TODO: clean up -->
+    <span class="stat__value">{{ user()?.displayName }}</span>
   </div>
   <div class="stat">
+    <span class="stat__label">Role</span>
     <span class="stat__value">{{ user()?.role }}</span>
   </div>
+</div>
 
 <h2>Registered services</h2>
+<table class="table">
   <thead>
     <tr>
-  <!-- TODO: clean up -->
+      <th>Name</th>
       <th>Team</th>
       <th>Environment</th>
+      <th>Status</th>
       <th>Approval</th>
       <th>Actions</th>
+    </tr>
   </thead>
-  <!-- TODO: clean up -->
   <tbody>
+    @for (s of services(); track s.id) {
       <tr>
         <td>{{ s.name }}</td>
-  <!-- TODO: clean up -->
+        <td>{{ s.teamId }}</td>
         <td>{{ s.environment }}</td>
         <td>{{ s.status }}</td>
+        <td>
           <span class="badge badge--{{ s.approvalStatus }}">
             {{ s.approvalStatus }}
+          </span>
         </td>
-  <!-- TODO: clean up -->
         <td class="actions">
+          @if (s.approvalStatus !== 'approved') {
             <button
-              type="button"
-  <!-- TODO: clean up -->
-              (click)="setApproval(s.id, 'approved')"
-            >
-            </button>
-          }
-            <button
-  <!-- TODO: clean up -->
               type="button"
               [disabled]="busyId() === s.id"
+              (click)="setApproval(s.id, 'approved')"
+            >
+              Approve
+            </button>
+          }
+          @if (s.approvalStatus !== 'rejected') {
+            <button
+              type="button"
+              class="danger"
+              [disabled]="busyId() === s.id"
               (click)="setApproval(s.id, 'rejected')"
-  <!-- TODO: clean up -->
+            >
               Reject
             </button>
+          }
         </td>
       </tr>
+    }
   </tbody>
-  <!-- TODO: clean up -->
 </table>
-<!-- end rough draft -->

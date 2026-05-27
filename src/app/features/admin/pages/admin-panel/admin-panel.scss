@@ -1,84 +1,100 @@
-/* rough draft */
+.sub {
   color: #666;
   margin-bottom: 1.5rem;
+}
 
 .stats {
-  outline: 1px dashed red; // temp
+  display: flex;
   gap: 1rem;
   margin-bottom: 2rem;
+  flex-wrap: wrap;
 }
 
+.stat {
   padding: 1rem 1.5rem;
   border: 1px solid #e0e0e0;
+  border-radius: 8px;
 }
 
+.stat__label {
   display: block;
   font-size: 0.8rem;
+  color: #888;
 }
 
+.stat__value {
   display: block;
   font-size: 1.25rem;
+  font-weight: 500;
   margin-top: 0.25rem;
 }
 
 .table {
-  outline: 1px dashed red; // temp
   width: 100%;
+  border-collapse: collapse;
 }
 
+.table th {
   text-align: left;
   padding: 0.5rem 1rem;
+  background: #f5f5f5;
   font-size: 0.85rem;
 }
 
 .table td {
-  outline: 1px dashed red; // temp
   padding: 0.5rem 1rem;
+  border-bottom: 1px solid #f0f0f0;
   font-size: 0.9rem;
 }
 
 .badge {
-  outline: 1px dashed red; // temp
   padding: 0.15rem 0.5rem;
+  border-radius: 12px;
   font-size: 0.75rem;
 }
 
 .badge--approved {
-  outline: 1px dashed red; // temp
   background: #e8f5e9;
+  color: #2e7d32;
 }
 
+.badge--pending {
   background: #fff8e1;
   color: #f57f17;
+}
 
 .badge--rejected {
-  outline: 1px dashed red; // temp
+  background: #ffebee;
   color: #c62828;
 }
 
 .error {
-  outline: 1px dashed red; // temp
   color: #c62828;
+  margin-bottom: 1rem;
 }
 
+.actions {
   display: flex;
   gap: 0.5rem;
+  flex-wrap: wrap;
 }
 
+.actions button {
   padding: 0.25rem 0.6rem;
   border: 1px solid #ccc;
+  border-radius: 4px;
   background: #fff;
   cursor: pointer;
+  font-size: 0.8rem;
 
   &:disabled {
-  outline: 1px dashed red; // temp
+    opacity: 0.5;
     cursor: not-allowed;
   }
 
   &.danger {
-  outline: 1px dashed red; // temp
     color: #c62828;
+    border-color: #ef9a9a;
   }
 }
 
-/* end rough draft */
