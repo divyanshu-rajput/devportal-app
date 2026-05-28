@@ -1,0 +1,80 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isEmailVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function userDocPath() {
+      return /databases/$(database)/documents/users/$(request.auth.uid);
+    }
+
+    function userDocExists() {
+      return isSignedIn() && exists(userDocPath());
+    }
+
+    function myRole() {
+      return userDocExists() ? get(userDocPath()).data.role : null;
+    }
+
+    function isAdmin() {
+      return isEmailVerified() && myRole() == 'admin';
+    }
+
+    match /users/{userId} {
+      allow read: if isEmailVerified() && request.auth.uid == userId;
+      allow read: if isAdmin();
+
+      allow create: if isEmailVerified()
+        && request.auth.uid == userId
+        && request.resource.data.role == 'viewer';
+
+      allow update: if isAdmin() || (
+        isEmailVerified()
+        && request.auth.uid == userId
+        && request.resource.data.role == resource.data.role
+        && request.resource.data.uid == resource.data.uid
+        && request.resource.data.email == resource.data.email
+        && request.resource.data.createdAt == resource.data.createdAt
+      );
+    }
+
+    match /services/{id} {
+      allow read: if isEmailVerified();
+
+      // New services always start pending — clients cannot self-approve
+      allow create: if isEmailVerified()
+        && request.resource.data.ownerId == request.auth.uid
+        && request.resource.data.approvalStatus == 'pending'
+        && request.resource.data.status == 'active'
+        && request.resource.data.name is string
+        && request.resource.data.name.size() > 0;
+
+      // Owners may edit metadata but not approval/status/ownership
+      allow update: if isAdmin() || (
+        isEmailVerified()
+        && resource.data.ownerId == request.auth.uid
+        && request.resource.data.ownerId == resource.data.ownerId
+        && request.resource.data.approvalStatus == resource.data.approvalStatus
+        && request.resource.data.status == resource.data.status
+      );
+
+      allow delete: if isAdmin() || (isEmailVerified() && resource.data.ownerId == request.auth.uid);
+    }
+
+    match /pipelines/{id} {
+      allow read: if isEmailVerified();
+      allow write: if isAdmin();
+    }
+
+    match /incidents/{id} {
+      allow read: if isEmailVerified();
+      allow write: if isAdmin();
+    }
+  }
+}
