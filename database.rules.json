@@ -1,0 +1,10 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "health": {
+      ".read": "auth != null && auth.token.email_verified == true",
+      ".write": false
+    }
+  }
+}
