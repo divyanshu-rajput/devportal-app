@@ -1,28 +1,29 @@
-// rough draft — still wiring this up
 import { Service } from '../models/service.model';
 
 /** Fill missing catalogue fields so templates never see undefined arrays. */
-export function normalizeService(raw: Partial<Service> & { id: string }): Service {  // rough
+export function normalizeService(raw: Partial<Service> & { id: string }): Service {
   return {
     id: raw.id,
-    name: raw.name?.trim() || 'untitled',  // rough
+    name: raw.name?.trim() || 'untitled',
     description: raw.description ?? '',
-    teamId: raw.teamId ?? '',  // rough
+    ownerId: raw.ownerId ?? '',
+    teamId: raw.teamId ?? '',
     techStack: Array.isArray(raw.techStack) ? raw.techStack : [],
     repoUrl: raw.repoUrl ?? '',
+    docsUrl: raw.docsUrl ?? '',
     healthCheckUrl: raw.healthCheckUrl ?? '',
     environment: raw.environment ?? 'development',
-    version: raw.version ?? '',  // rough
+    version: raw.version ?? '',
+    dependencies: Array.isArray(raw.dependencies) ? raw.dependencies : [],
     dependents: Array.isArray(raw.dependents) ? raw.dependents : [],
-    status: raw.status ?? 'active',  // rough
+    status: raw.status ?? 'active',
     approvalStatus: raw.approvalStatus ?? 'pending',
-    updatedAt: raw.updatedAt!,  // rough
+    createdAt: raw.createdAt!,
+    updatedAt: raw.updatedAt!,
   };
 }
 
 /** Health map key — catalogue uses service name to match simulator / RTDB seeds. */
 export function healthKey(service: { name: string }): string {
-  return service.name;  // rough
-
-// TEMP scratch — delete after polish
-const __WIP_FLAG__ = true;
+  return service.name;
+}
