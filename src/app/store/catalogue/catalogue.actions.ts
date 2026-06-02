@@ -1,6 +1,6 @@
 import { createActionGroup, emptyProps, props } from '@ngrx/store';
 import { Service } from '../../shared/models/service.model';
-import { CatalogueFilters, SortField, SortOrder } from './catalogue.state';
+import { CatalogueFilters } from './catalogue.state';
 
 export const CatalogueActions = createActionGroup({
   source: 'Catalogue',
@@ -12,7 +12,6 @@ export const CatalogueActions = createActionGroup({
     'Set Filter': props<{ filters: Partial<CatalogueFilters> }>(),
     'Clear Filters': emptyProps(),
     'Set Search Query': props<{ query: string }>(),
-    'Set Sort': props<{ sortBy: SortField; sortOrder: SortOrder }>(),
     'Set Page': props<{ page: number }>(),
 
     'Register Service': props<{ service: Partial<Service> }>(),
