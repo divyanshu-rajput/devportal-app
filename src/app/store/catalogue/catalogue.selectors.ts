@@ -11,6 +11,7 @@ export const selectSort = createSelector(selectCatalogueState, s => ({
   sortOrder: s.sortOrder,
 }));
 export const selectLoading = createSelector(selectCatalogueState, s => s.loading);
+export const selectRegistering = createSelector(selectCatalogueState, s => s.registering);
 export const selectError = createSelector(selectCatalogueState, s => s.error);
 export const selectPagination = createSelector(selectCatalogueState, s => s.pagination);
 
@@ -33,10 +34,6 @@ export const selectFilteredServices = createSelector(
     }
     if (filters.team) result = result.filter(s => s.teamId === filters.team);
     if (filters.environment) result = result.filter(s => s.environment === filters.environment);
-    if (filters.status) result = result.filter(s => s.status === filters.status);
-    if (filters.techStack.length) {
-      result = result.filter(s => filters.techStack.some(t => s.techStack?.includes(t)));
-    }
 
     const dir = sortOrder === 'asc' ? 1 : -1;
     result.sort((a, b) => {
