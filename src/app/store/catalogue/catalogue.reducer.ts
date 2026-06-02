@@ -38,11 +38,6 @@ export const catalogueReducer = createReducer(
     searchQuery: query,
     pagination: { ...state.pagination, currentPage: 1 },
   })),
-  on(CatalogueActions.setSort, (state, { sortBy, sortOrder }) => ({
-    ...state,
-    sortBy,
-    sortOrder,
-  })),
   on(CatalogueActions.setPage, (state, { page }) => ({
     ...state,
     pagination: { ...state.pagination, currentPage: page },
@@ -50,17 +45,24 @@ export const catalogueReducer = createReducer(
 
   on(CatalogueActions.registerService, state => ({
     ...state,
-    loading: true,
+    registering: true,
     error: null,
   })),
-  on(CatalogueActions.registerServiceSuccess, (state, { service }) => ({
-    ...state,
-    services: [...state.services, service],
-    loading: false,
-  })),
+  on(CatalogueActions.registerServiceSuccess, (state, { service }) => {
+    const idx = state.services.findIndex(s => s.id === service.id);
+    const services =
+      idx >= 0
+        ? state.services.map(s => (s.id === service.id ? service : s))
+        : [...state.services, service];
+    return {
+      ...state,
+      services,
+      registering: false,
+    };
+  }),
   on(CatalogueActions.registerServiceFailure, (state, { error }) => ({
     ...state,
-    loading: false,
+    registering: false,
     error,
   })),
 
