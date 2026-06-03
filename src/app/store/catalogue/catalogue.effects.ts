@@ -5,6 +5,7 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 import { catchError, exhaustMap, map, of, tap } from 'rxjs';
 import { CatalogueActions } from './catalogue.actions';
 import { ServiceRegistryService } from '../../core/services/service-registry';
+import { firebaseErrorMessage } from '../../shared/utils/firebase-error.util';
 
 @Injectable()
 export class CatalogueEffects {
@@ -21,7 +22,11 @@ export class CatalogueEffects {
         this.registry.getAllServices().pipe(
           map(services => CatalogueActions.loadServicesSuccess({ services })),
           catchError(err =>
-            of(CatalogueActions.loadServicesFailure({ error: err?.message ?? 'Load failed' })),
+            of(
+              CatalogueActions.loadServicesFailure({
+                error: firebaseErrorMessage(err, 'Load failed'),
+              }),
+            ),
           ),
         ),
       ),
@@ -34,7 +39,13 @@ export class CatalogueEffects {
       exhaustMap(({ service }) =>
         this.registry.registerService(service).pipe(
           map(created => CatalogueActions.registerServiceSuccess({ service: created })),
-          catchError(err => of(CatalogueActions.registerServiceFailure({ error: err.message }))),
+          catchError(err =>
+            of(
+              CatalogueActions.registerServiceFailure({
+                error: firebaseErrorMessage(err, 'Could not register service'),
+              }),
+            ),
+          ),
         ),
       ),
     ),
