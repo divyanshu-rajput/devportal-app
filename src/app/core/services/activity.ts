@@ -30,18 +30,24 @@ export class ActivityService {
     });
   }
 
-  getPipelines(serviceName: string): Observable<Pipeline[]> {
+  /**
+   * @param serviceId Service **name** (matches seed `serviceId` fields), not Firestore doc id.
+   */
+  getPipelines(serviceId: string): Observable<Pipeline[]> {
     return runInInjectionContext(this.injector, () => {
       const ref = collection(this.firestore, 'pipelines');
-      const q = query(ref, where('serviceId', '==', serviceName));
+      const q = query(ref, where('serviceId', '==', serviceId));
       return collectionData(q, { idField: 'id' }) as Observable<Pipeline[]>;
     });
   }
 
-  getIncidents(serviceName: string): Observable<Incident[]> {
+  /**
+   * @param serviceId Service **name** (matches seed `serviceId` fields), not Firestore doc id.
+   */
+  getIncidents(serviceId: string): Observable<Incident[]> {
     return runInInjectionContext(this.injector, () => {
       const ref = collection(this.firestore, 'incidents');
-      const q = query(ref, where('serviceId', '==', serviceName));
+      const q = query(ref, where('serviceId', '==', serviceId));
       return collectionData(q, { idField: 'id' }) as Observable<Incident[]>;
     });
   }
