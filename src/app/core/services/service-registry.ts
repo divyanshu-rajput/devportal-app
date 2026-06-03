@@ -6,16 +6,11 @@ import {
   doc,
   addDoc,
   updateDoc,
-  deleteDoc,
-  writeBatch,
-  arrayUnion,
   Timestamp,
-  query,
-  where,
-  getDocs,
 } from '@angular/fire/firestore';
-import { Observable, from } from 'rxjs';
+import { Observable, from, map } from 'rxjs';
 import { Service } from '../../shared/models/service.model';
+import { normalizeService } from '../../shared/utils/service.util';
 
 @Injectable({ providedIn: 'root' })
 export class ServiceRegistryService {
@@ -26,7 +21,9 @@ export class ServiceRegistryService {
   getAllServices(): Observable<Service[]> {
     return runInInjectionContext(this.injector, () => {
       const ref = collection(this.firestore, this.col);
-      return collectionData(ref, { idField: 'id' }) as Observable<Service[]>;
+      return (collectionData(ref, { idField: 'id' }) as Observable<Partial<Service> & { id: string }[]>).pipe(
+        map(list => list.map(s => normalizeService(s))),
+      );
     });
   }
 
@@ -36,6 +33,12 @@ export class ServiceRegistryService {
         const now = Timestamp.now();
         const payload = {
           ...input,
+          techStack: input.techStack ?? [],
+          dependencies: input.dependencies ?? [],
+          repoUrl: input.repoUrl ?? '',
+          docsUrl: input.docsUrl ?? '',
+          healthCheckUrl: input.healthCheckUrl ?? '',
+          version: input.version ?? '',
           status: 'active' as const,
           approvalStatus: 'pending' as const,
           dependents: [] as string[],
@@ -44,10 +47,7 @@ export class ServiceRegistryService {
         };
         const ref = collection(this.firestore, this.col);
         const docRef = await addDoc(ref, payload);
-        if (payload.name && input.dependencies?.length) {
-          await this.updateDependents(payload.name, input.dependencies);
-        }
-        return { ...payload, id: docRef.id } as Service;
+        return normalizeService({ ...payload, id: docRef.id });
       }),
     );
   }
@@ -61,30 +61,5 @@ export class ServiceRegistryService {
         }),
       ),
     );
-  }
-
-  deleteService(id: string): Observable<void> {
-    return from(
-      runInInjectionContext(this.injector, () =>
-        deleteDoc(doc(this.firestore, this.col, id)),
-      ),
-    );
-  }
-
-  private async updateDependents(newServiceName: string, deps: string[]): Promise<void> {
-    await runInInjectionContext(this.injector, async () => {
-      const batch = writeBatch(this.firestore);
-      for (const depId of deps) {
-        const q = query(collection(this.firestore, this.col), where('name', '==', depId));
-        const snap = await getDocs(q);
-        for (const depDoc of snap.docs) {
-          batch.update(depDoc.ref, {
-            dependents: arrayUnion(newServiceName),
-            updatedAt: Timestamp.now(),
-          });
-        }
-      }
-      await batch.commit();
-    });
   }
 }
