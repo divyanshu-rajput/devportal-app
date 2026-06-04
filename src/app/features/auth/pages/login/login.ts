@@ -2,6 +2,7 @@ import { Component, inject, OnInit, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../../../core/services/auth';
+import { redirectIfAuthenticated } from '../../auth-page.util';
 
 @Component({
   selector: 'app-login',
@@ -27,9 +28,7 @@ export class Login implements OnInit {
     const redirectError = this.auth.consumeRedirectError();
     if (redirectError) this.error.set(redirectError);
 
-    const next = await this.auth.resolvePostAuthRoute();
-    if (next === 'dashboard') await this.router.navigate(['/dashboard']);
-    else if (next === 'verify-email') await this.router.navigate(['/auth/verify-email']);
+    await redirectIfAuthenticated(this.auth, this.router);
   }
 
   async onSubmit(): Promise<void> {
