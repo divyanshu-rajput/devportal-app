@@ -42,7 +42,6 @@ export class AuthService {
     { initialValue: undefined },
   );
 
-  readonly isAuthenticated = computed(() => !!this.currentUser());
   readonly role = computed<UserRole | null>(() => this.currentUser()?.role ?? null);
 
   /** Firebase Auth UID (available even before Firestore profile exists). */
