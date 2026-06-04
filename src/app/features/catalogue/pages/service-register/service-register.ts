@@ -4,6 +4,10 @@ import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { AuthService } from '../../../../core/services/auth';
 import { CatalogueActions } from '../../../../store/catalogue/catalogue.actions';
+import {
+  selectRegistering,
+  selectError,
+} from '../../../../store/catalogue/catalogue.selectors';
 import { Environment } from '../../../../shared/models/service.model';
 
 @Component({
@@ -17,6 +21,8 @@ export class ServiceRegister {
   private store = inject(Store);
   private auth = inject(AuthService);
 
+  readonly registering = this.store.selectSignal(selectRegistering);
+  readonly storeError = this.store.selectSignal(selectError);
   readonly error = signal<string | null>(null);
 
   readonly form = this.fb.nonNullable.group({
@@ -28,7 +34,7 @@ export class ServiceRegister {
   });
 
   submit(): void {
-    if (this.form.invalid) {
+    if (this.form.invalid || this.registering()) {
       this.form.markAllAsTouched();
       return;
     }
