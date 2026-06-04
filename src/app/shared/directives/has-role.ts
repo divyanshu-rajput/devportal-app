@@ -24,11 +24,15 @@ export class HasRole {
   }
 
   constructor() {
+    let wasVisible: boolean | null = null;
     effect(() => {
       const role = this.auth.role();
       const required = this.requiredRoles();
+      const visible = !!(role && required.includes(role));
+      if (visible === wasVisible) return;
+      wasVisible = visible;
       this.viewContainer.clear();
-      if (role && required.includes(role)) {
+      if (visible) {
         this.viewContainer.createEmbeddedView(this.templateRef);
       }
     });
