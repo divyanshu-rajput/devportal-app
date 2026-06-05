@@ -1,8 +1,8 @@
 <h1>Register a service</h1>
 <p class="hint">New services start as <strong>pending</strong> until an admin approves them.</p>
 
-@if (error()) {
-  <p class="error" role="alert">{{ error() }}</p>
+@if (error() || storeError()) {
+  <p class="error" role="alert">{{ error() || storeError() }}</p>
 }
 
 <form [formGroup]="form" (ngSubmit)="submit()">
@@ -19,7 +19,9 @@
   </label>
   <label>Tech stack (comma-separated) <input formControlName="techStackRaw" /></label>
   <div class="actions">
-    <button type="submit" [disabled]="form.invalid">Register</button>
+    <button type="submit" [disabled]="form.invalid || registering()">
+      {{ registering() ? 'Registering…' : 'Register' }}
+    </button>
     <a routerLink="/catalogue">Cancel</a>
   </div>
 </form>
