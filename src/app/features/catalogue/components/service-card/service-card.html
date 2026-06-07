@@ -3,12 +3,15 @@
     <div class="card__left">
       <span class="dot" [style.background]="health() | healthColor"></span>
       <h3>{{ service().name }}</h3>
+      @if (service().approvalStatus === 'pending') {
+        <span class="badge badge--pending">Pending</span>
+      }
     </div>
     <span class="env env--{{ service().environment }}">{{ service().environment }}</span>
   </div>
   <p class="card__desc">{{ service().description }}</p>
   <div class="card__stack">
-    @for (tech of service().techStack; track tech) {
+    @for (tech of service().techStack ?? []; track tech) {
       <span class="chip">{{ tech }}</span>
     }
   </div>
