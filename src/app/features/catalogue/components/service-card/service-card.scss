@@ -48,3 +48,16 @@
   font-size: 0.75rem;
   text-transform: uppercase;
 }
+
+.badge {
+  font-size: 0.7rem;
+  padding: 0.1rem 0.45rem;
+  border-radius: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.badge--pending {
+  background: #fff3e0;
+  color: #e65100;
+}
