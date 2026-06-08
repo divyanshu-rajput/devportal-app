@@ -11,6 +11,7 @@ import { ActivityService } from '../../../../core/services/activity';
 import { PipelineCard } from '../../../cicd/components/pipeline-card/pipeline-card';
 import { EmptyState } from '../../../../shared/components/empty-state/empty-state';
 import { HealthColorPipe } from '../../../../shared/pipes/health-color-pipe';
+import { healthKey } from '../../../../shared/utils/service.util';
 
 @Component({
   selector: 'app-service-detail',
@@ -29,7 +30,10 @@ export class ServiceDetail {
   private services = this.store.selectSignal(selectAllServices);
   readonly loading = this.store.selectSignal(selectLoading);
   readonly service = computed(() => this.services().find(s => s.id === this.id()) ?? null);
-  readonly status = computed(() => this.health.statusFor(this.service()?.name ?? ''));
+  readonly status = computed(() => {
+    const s = this.service();
+    return s ? this.health.statusFor(healthKey(s)) : 'unknown';
+  });
 
   readonly pipelines = toSignal(
     toObservable(this.service).pipe(
