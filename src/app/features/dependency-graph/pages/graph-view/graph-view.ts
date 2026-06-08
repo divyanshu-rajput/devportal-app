@@ -45,6 +45,9 @@ export class GraphView implements AfterViewInit {
   private linkSel?: d3.Selection<SVGLineElement | d3.BaseType, GraphLink, SVGGElement, unknown>;
   private lastServiceSig = '';
   private viewReady = false;
+  private suppressClick = false;
+  private dragOrigin: { x: number; y: number } | null = null;
+  private readonly dragClickThreshold = 5;
 
   constructor() {
     effect(() => {
@@ -145,6 +148,10 @@ export class GraphView implements AfterViewInit {
       .call(this.dragBehavior())
       .on('click', (event, d) => {
         event.stopPropagation();
+        if (this.suppressClick) {
+          this.suppressClick = false;
+          return;
+        }
         this.zone.run(() => this.router.navigate(['/service', d.serviceId]));
       });
 
@@ -236,16 +243,25 @@ export class GraphView implements AfterViewInit {
   private dragBehavior() {
     return d3
       .drag<SVGGElement, GraphNode>()
-      .on('start', (_e, d) => {
+      .on('start', (e, d) => {
+        this.suppressClick = false;
+        this.dragOrigin = { x: e.x, y: e.y };
         this.simulation!.alphaTarget(0.3).restart();
         d.fx = d.x;
         d.fy = d.y;
       })
       .on('drag', (e, d) => {
+        if (
+          this.dragOrigin &&
+          Math.hypot(e.x - this.dragOrigin.x, e.y - this.dragOrigin.y) > this.dragClickThreshold
+        ) {
+          this.suppressClick = true;
+        }
         d.fx = e.x;
         d.fy = e.y;
       })
       .on('end', (_e, d) => {
+        this.dragOrigin = null;
         this.simulation!.alphaTarget(0);
         d.fx = null;
         d.fy = null;
