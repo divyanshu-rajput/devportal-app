@@ -11,15 +11,15 @@
     @if (s.version) {
       <span>v{{ s.version }}</span>
     }
-    @if (s.techStack.length) {
+    @if ((s.techStack ?? []).length) {
       <span>Tech: {{ s.techStack.join(', ') }}</span>
     }
   </div>
 
   <h2>Dependencies</h2>
-  @if (s.dependencies.length) {
+  @if ((s.dependencies ?? []).length) {
     <ul>
-      @for (d of s.dependencies; track d) {
+      @for (d of s.dependencies ?? []; track d) {
         <li>{{ d }}</li>
       }
     </ul>
