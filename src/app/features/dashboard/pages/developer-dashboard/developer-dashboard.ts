@@ -7,6 +7,7 @@ import { ServiceCard } from '../../../catalogue/components/service-card/service-
 import { EmptyState } from '../../../../shared/components/empty-state/empty-state';
 import { environment } from '../../../../../environments/environment';
 import { systemHealthTone } from '../../../../shared/utils/health.util';
+import { healthKey } from '../../../../shared/utils/service.util';
 
 @Component({
   selector: 'app-developer-dashboard',
@@ -32,8 +33,8 @@ export class DeveloperDashboard {
     const healthMap = this.health.healthData();
     if (!healthMap.size) return [];
     return this.services().filter(s => {
-      const status = healthMap.get(s.name)?.status ?? 'unknown';
-      return status === 'degraded' || status === 'critical' || status === 'unknown';
+      const status = healthMap.get(healthKey(s))?.status ?? 'unknown';
+      return status === 'degraded' || status === 'critical';
     });
   });
 
