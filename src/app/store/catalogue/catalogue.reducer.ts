@@ -2,24 +2,55 @@ import { createReducer, on } from '@ngrx/store';
 import { CatalogueActions } from './catalogue.actions';
 import { initialCatalogueState } from './catalogue.state';
 
+function upsertService(services: typeof initialCatalogueState.allServices, service: (typeof initialCatalogueState.allServices)[0]) {
+  const idx = services.findIndex(s => s.id === service.id);
+  return idx >= 0
+    ? services.map(s => (s.id === service.id ? service : s))
+    : [...services, service];
+}
+
+function patchInList(
+  services: typeof initialCatalogueState.allServices,
+  id: string,
+  changes: Partial<(typeof initialCatalogueState.allServices)[0]>,
+) {
+  return services.map(s => (s.id === id ? { ...s, ...changes } : s));
+}
+
 export const catalogueReducer = createReducer(
   initialCatalogueState,
 
-  on(CatalogueActions.loadServices, state => ({
+  on(CatalogueActions.loadAllServices, state => ({
     ...state,
-    // Don't flip loading if we already have a live subscription (exhaustMap ignores re-dispatch)
-    loading: state.services.length === 0,
-    error: null,
+    allLoading: state.allServices.length === 0,
+    allError: null,
   })),
-  on(CatalogueActions.loadServicesSuccess, (state, { services }) => ({
+  on(CatalogueActions.loadAllServicesSuccess, (state, { services }) => ({
     ...state,
-    services,
-    loading: false,
+    allServices: services,
+    allLoading: false,
   })),
-  on(CatalogueActions.loadServicesFailure, (state, { error }) => ({
+  on(CatalogueActions.loadAllServicesFailure, (state, { error }) => ({
     ...state,
-    loading: false,
-    error,
+    allLoading: false,
+    allError: error,
+  })),
+
+  on(CatalogueActions.loadCataloguePage, state => ({
+    ...state,
+    pageLoading: true,
+    pageError: null,
+  })),
+  on(CatalogueActions.loadCataloguePageSuccess, (state, { services, totalCount }) => ({
+    ...state,
+    pageServices: services,
+    totalCount,
+    pageLoading: false,
+  })),
+  on(CatalogueActions.loadCataloguePageFailure, (state, { error }) => ({
+    ...state,
+    pageLoading: false,
+    pageError: error,
   })),
 
   on(CatalogueActions.setFilter, (state, { filters }) => ({
@@ -46,28 +77,23 @@ export const catalogueReducer = createReducer(
   on(CatalogueActions.registerService, state => ({
     ...state,
     registering: true,
-    error: null,
+    registerError: null,
   })),
-  on(CatalogueActions.registerServiceSuccess, (state, { service }) => {
-    const idx = state.services.findIndex(s => s.id === service.id);
-    const services =
-      idx >= 0
-        ? state.services.map(s => (s.id === service.id ? service : s))
-        : [...state.services, service];
-    return {
-      ...state,
-      services,
-      registering: false,
-    };
-  }),
+  on(CatalogueActions.registerServiceSuccess, (state, { service }) => ({
+    ...state,
+    allServices: upsertService(state.allServices, service),
+    pageServices: upsertService(state.pageServices, service),
+    registering: false,
+  })),
   on(CatalogueActions.registerServiceFailure, (state, { error }) => ({
     ...state,
     registering: false,
-    error,
+    registerError: error,
   })),
 
   on(CatalogueActions.patchService, (state, { id, changes }) => ({
     ...state,
-    services: state.services.map(s => (s.id === id ? { ...s, ...changes } : s)),
+    allServices: patchInList(state.allServices, id, changes),
+    pageServices: patchInList(state.pageServices, id, changes),
   })),
 );

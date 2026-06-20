@@ -3,7 +3,6 @@ import { HealthMonitorService } from '../../../../core/services/health-monitor';
 import { MetricCard } from '../../../../shared/components/metric-card/metric-card';
 import { HealthCard } from '../../components/health-card/health-card';
 import { HealthState } from '../../../../shared/models/health.model';
-import { environment } from '../../../../../environments/environment';
 import { systemHealthTone } from '../../../../shared/utils/health.util';
 
 const STATUS_RANK: Record<HealthState, number> = {
@@ -23,7 +22,6 @@ const STATUS_RANK: Record<HealthState, number> = {
 export class HealthDashboard {
   private health = inject(HealthMonitorService);
 
-  readonly isSimulatedHealth = !environment.production;
   readonly system = this.health.systemHealth;
   readonly systemColor = computed(() => systemHealthTone(this.system().percentage));
 

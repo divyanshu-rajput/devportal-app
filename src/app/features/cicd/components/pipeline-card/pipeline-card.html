@@ -1,6 +1,6 @@
 <div class="pcard pcard--{{ pipeline().overallStatus }}">
   <div class="pcard__head">
-    <strong>{{ pipeline().serviceId }}</strong>
+    <strong>{{ serviceName() }}</strong>
     <span class="pcard__id">#{{ pipeline().id | slice: 0 : 6 }}</span>
     <span>{{ pipeline().triggerType }} · {{ pipeline().triggeredBy }}</span>
     <span class="pcard__status" [attr.data-status]="pipeline().overallStatus">

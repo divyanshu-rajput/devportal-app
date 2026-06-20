@@ -1,7 +1,6 @@
 import { Router } from '@angular/router';
 import { AuthService } from '../../core/services/auth';
 
-/** If already signed in (or awaiting verify), navigate away. Returns true when redirected. */
 export async function redirectIfAuthenticated(
   auth: AuthService,
   router: Router,

@@ -30,9 +30,6 @@ export class ActivityService {
     });
   }
 
-  /**
-   * @param serviceId Service **name** (matches seed `serviceId` fields), not Firestore doc id.
-   */
   getPipelines(serviceId: string): Observable<Pipeline[]> {
     return runInInjectionContext(this.injector, () => {
       const ref = collection(this.firestore, 'pipelines');
@@ -41,9 +38,6 @@ export class ActivityService {
     });
   }
 
-  /**
-   * @param serviceId Service **name** (matches seed `serviceId` fields), not Firestore doc id.
-   */
   getIncidents(serviceId: string): Observable<Incident[]> {
     return runInInjectionContext(this.injector, () => {
       const ref = collection(this.firestore, 'incidents');

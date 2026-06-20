@@ -5,7 +5,6 @@ import { HealthMonitorService } from '../../../../core/services/health-monitor';
 import { MetricCard } from '../../../../shared/components/metric-card/metric-card';
 import { ServiceCard } from '../../../catalogue/components/service-card/service-card';
 import { EmptyState } from '../../../../shared/components/empty-state/empty-state';
-import { environment } from '../../../../../environments/environment';
 import { systemHealthTone } from '../../../../shared/utils/health.util';
 import { healthKey } from '../../../../shared/utils/service.util';
 
@@ -19,8 +18,6 @@ import { healthKey } from '../../../../shared/utils/service.util';
 export class DeveloperDashboard {
   private store = inject(Store);
   private health = inject(HealthMonitorService);
-
-  readonly isSimulatedHealth = !environment.production;
 
   private services = this.store.selectSignal(selectAllServices);
   readonly serviceCount = computed(() => this.services().length);

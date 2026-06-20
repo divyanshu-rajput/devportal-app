@@ -18,6 +18,10 @@
     </select>
   </label>
   <label>Tech stack (comma-separated) <input formControlName="techStackRaw" /></label>
+  <label>
+    Dependencies (service names or ids, comma-separated)
+    <input formControlName="dependenciesRaw" placeholder="auth-service, user-service" />
+  </label>
   <div class="actions">
     <button type="submit" [disabled]="form.invalid || registering()">
       {{ registering() ? 'Registering…' : 'Register' }}

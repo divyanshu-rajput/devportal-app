@@ -8,16 +8,18 @@ import {
   AfterViewInit,
   effect,
   inject,
+  signal,
 } from '@angular/core';
 import { Store } from '@ngrx/store';
 import { Router } from '@angular/router';
-import * as d3 from 'd3';
+import type { BaseType, Selection, Simulation, ZoomBehavior } from 'd3';
 import { selectAllServices } from '../../../../store/catalogue/catalogue.selectors';
 import { HealthMonitorService } from '../../../../core/services/health-monitor';
 import { Service } from '../../../../shared/models/service.model';
 import { GraphDataService } from '../../services/graph-data';
 import { GraphNode, GraphLink } from '../../graph.types';
 import { HEALTH_COLORS } from '../../../../shared/utils/health.util';
+import { loadD3 } from '../../utils/load-d3';
 
 @Component({
   selector: 'app-graph-view',
@@ -35,14 +37,17 @@ export class GraphView implements AfterViewInit {
   private health = inject(HealthMonitorService);
   private destroyRef = inject(DestroyRef);
 
-  private services = this.store.selectSignal(selectAllServices);
+  readonly graphLoading = signal(true);
 
-  private svg!: d3.Selection<SVGSVGElement, unknown, null, undefined>;
-  private container!: d3.Selection<SVGGElement, unknown, null, undefined>;
-  private zoomBehavior!: d3.ZoomBehavior<SVGSVGElement, unknown>;
-  private simulation?: d3.Simulation<GraphNode, GraphLink>;
-  private nodeSel?: d3.Selection<SVGGElement, GraphNode, SVGGElement, unknown>;
-  private linkSel?: d3.Selection<SVGLineElement | d3.BaseType, GraphLink, SVGGElement, unknown>;
+  private services = this.store.selectSignal(selectAllServices);
+  private d3!: typeof import('d3');
+
+  private svg!: Selection<SVGSVGElement, unknown, null, undefined>;
+  private container!: Selection<SVGGElement, unknown, null, undefined>;
+  private zoomBehavior!: ZoomBehavior<SVGSVGElement, unknown>;
+  private simulation?: Simulation<GraphNode, GraphLink>;
+  private nodeSel?: Selection<SVGGElement, GraphNode, SVGGElement, unknown>;
+  private linkSel?: Selection<SVGLineElement | BaseType, GraphLink, SVGGElement, unknown>;
   private lastServiceSig = '';
   private viewReady = false;
   private suppressClick = false;
@@ -53,7 +58,7 @@ export class GraphView implements AfterViewInit {
     effect(() => {
       const services = this.services();
       const sig = services.map(s => `${s.id}:${s.name}`).join('|');
-      if (!this.viewReady || !services.length || sig === this.lastServiceSig) return;
+      if (!this.viewReady || !this.d3 || !services.length || sig === this.lastServiceSig) return;
       this.lastServiceSig = sig;
       this.render(services);
     });
@@ -64,7 +69,10 @@ export class GraphView implements AfterViewInit {
     });
   }
 
-  ngAfterViewInit(): void {
+  async ngAfterViewInit(): Promise<void> {
+    this.d3 = await loadD3();
+    const d3 = this.d3;
+
     this.svg = d3.select(this.svgRef.nativeElement);
     this.container = this.svg.append('g');
 
@@ -89,6 +97,8 @@ export class GraphView implements AfterViewInit {
       .attr('fill', '#999');
 
     this.viewReady = true;
+    this.graphLoading.set(false);
+
     const services = this.services();
     if (services.length) {
       this.lastServiceSig = services.map(s => `${s.id}:${s.name}`).join('|');
@@ -107,6 +117,7 @@ export class GraphView implements AfterViewInit {
   }
 
   private render(services: Service[]): void {
+    const d3 = this.d3;
     this.container.selectAll('*').remove();
     this.simulation?.stop();
 
@@ -123,7 +134,6 @@ export class GraphView implements AfterViewInit {
       )
       .force('charge', d3.forceManyBody().strength(-280))
       .force('center', d3.forceCenter(width / 2, height / 2))
-      // Keep isolates from flying to the corners; leave room for labels under nodes
       .force('x', d3.forceX(width / 2).strength(0.06))
       .force('y', d3.forceY(height / 2).strength(0.06))
       .force('collision', d3.forceCollide().radius(58));
@@ -204,14 +214,13 @@ export class GraphView implements AfterViewInit {
     });
   }
 
-  /** Zoom so the graph fills the viewport (includes label space under nodes). */
   private fitToContent(): void {
+    const d3 = this.d3;
     if (!this.nodeSel || !this.svg) return;
 
     const nodes = this.nodeSel.data();
     if (!nodes.length) return;
 
-    // Circles ~20px radius; labels sit ~36px below — pad the bbox so text isn't clipped
     const r = 24;
     const labelBelow = 44;
     const xs = nodes.map(n => n.x ?? 0);
@@ -241,6 +250,7 @@ export class GraphView implements AfterViewInit {
   }
 
   private dragBehavior() {
+    const d3 = this.d3;
     return d3
       .drag<SVGGElement, GraphNode>()
       .on('start', (e, d) => {

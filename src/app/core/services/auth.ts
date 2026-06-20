@@ -31,10 +31,6 @@ export class AuthService {
 
   private readonly redirectError = signal<string | null>(null);
 
-  /**
-   * App profile from Firestore. Unverified password users stay signed in
-   * at Firebase Auth but have no profile access (enforced by Firestore rules).
-   */
   readonly currentUser = toSignal<AppUser | null | undefined>(
     authState(this.auth).pipe(
       switchMap(fbUser => this.watchProfile(fbUser)),
@@ -44,7 +40,6 @@ export class AuthService {
 
   readonly role = computed<UserRole | null>(() => this.currentUser()?.role ?? null);
 
-  /** Firebase Auth UID (available even before Firestore profile exists). */
   get firebaseUid(): string | null {
     return this.auth.currentUser?.uid ?? null;
   }
@@ -55,7 +50,6 @@ export class AuthService {
     return message;
   }
 
-  /** App startup: finish Google redirect and sync profile when allowed. */
   async bootstrapAuth(): Promise<void> {
     await this.auth.authStateReady();
 
@@ -90,7 +84,6 @@ export class AuthService {
     return this.isAwaitingEmailVerification() ? (this.auth.currentUser?.email ?? null) : null;
   }
 
-  /** For auth pages: already in → dashboard; unverified → verify-email. */
   async resolvePostAuthRoute(): Promise<'dashboard' | 'verify-email' | null> {
     const user = await this.waitForSession();
     if (user) return 'dashboard';
@@ -98,7 +91,6 @@ export class AuthService {
     return null;
   }
 
-  /** Auth + verified profile. Unverified / signed-out → null. */
   async waitForSession(): Promise<AppUser | null> {
     await this.auth.authStateReady();
     const fbUser = this.auth.currentUser;
@@ -112,7 +104,6 @@ export class AuthService {
     }
   }
 
-  /** Returns whether the user still needs email verification (UX routing only). */
   async login(email: string, password: string): Promise<'ok' | 'needs_verification'> {
     const cred = await signInWithEmailAndPassword(this.auth, email, password);
     if (this.isUnverifiedPasswordUser(cred.user)) return 'needs_verification';
@@ -120,7 +111,6 @@ export class AuthService {
     return 'ok';
   }
 
-  /** Popup first; fall back to redirect only if the popup is blocked. */
   async loginWithGoogle(): Promise<GoogleSignInMode> {
     const provider = new GoogleAuthProvider();
     provider.setCustomParameters({ prompt: 'select_account' });
@@ -139,11 +129,6 @@ export class AuthService {
     }
   }
 
-  /**
-   * Creates the Auth user and sends verification mail.
-   * Account creation is separate from email delivery — rate limits on send
-   * still leave the user able to verify later.
-   */
   async register(
     email: string,
     password: string,
@@ -176,7 +161,6 @@ export class AuthService {
     await reload(user);
     if (this.isUnverifiedPasswordUser(user)) return null;
 
-    // Rules read email_verified from the ID token — refresh after verify
     await user.getIdToken(true);
     return this.ensureProfile(user);
   }
@@ -186,7 +170,6 @@ export class AuthService {
     await this.router.navigate(['/auth/login']);
   }
 
-  /** Password provider and not yet verified (Google is always verified). */
   private isUnverifiedPasswordUser(fbUser: FirebaseUser): boolean {
     const usesPassword = fbUser.providerData.some(p => p.providerId === 'password');
     return usesPassword && !fbUser.emailVerified;
@@ -210,7 +193,6 @@ export class AuthService {
     });
   }
 
-  /** Load or create Firestore profile. Access is enforced by security rules. */
   private async ensureProfile(fbUser: FirebaseUser): Promise<AppUser> {
     return runInInjectionContext(this.injector, async () => {
       const userRef = doc(this.firestore, 'users', fbUser.uid);

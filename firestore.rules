@@ -47,7 +47,6 @@ service cloud.firestore {
     match /services/{id} {
       allow read: if isEmailVerified();
 
-      // New services always start pending — clients cannot self-approve
       allow create: if isEmailVerified()
         && request.resource.data.ownerId == request.auth.uid
         && request.resource.data.approvalStatus == 'pending'
@@ -55,7 +54,6 @@ service cloud.firestore {
         && request.resource.data.name is string
         && request.resource.data.name.size() > 0;
 
-      // Owners may edit metadata but not approval/status/ownership
       allow update: if isAdmin() || (
         isEmailVerified()
         && resource.data.ownerId == request.auth.uid

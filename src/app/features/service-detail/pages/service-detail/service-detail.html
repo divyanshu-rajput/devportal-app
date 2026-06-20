@@ -17,9 +17,9 @@
   </div>
 
   <h2>Dependencies</h2>
-  @if ((s.dependencies ?? []).length) {
+  @if (dependencyNames().length) {
     <ul>
-      @for (d of s.dependencies ?? []; track d) {
+      @for (d of dependencyNames(); track d) {
         <li>{{ d }}</li>
       }
     </ul>

@@ -1,7 +1,7 @@
 <div class="hcard hcard--{{ health().status }}">
   <div class="hcard__head">
     <span class="dot" [style.background]="health().status | healthColor" aria-hidden="true"></span>
-    <strong>{{ health().serviceId }}</strong>
+    <strong>{{ displayName() }}</strong>
     <span class="status" [style.color]="health().status | healthColor">{{ health().status }}</span>
   </div>
 

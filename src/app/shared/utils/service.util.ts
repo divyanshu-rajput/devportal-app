@@ -1,6 +1,5 @@
 import { Service } from '../models/service.model';
 
-/** Fill missing catalogue fields so templates never see undefined arrays. */
 export function normalizeService(raw: Partial<Service> & { id: string }): Service {
   return {
     id: raw.id,
@@ -23,7 +22,38 @@ export function normalizeService(raw: Partial<Service> & { id: string }): Servic
   };
 }
 
-/** Health map key — catalogue uses service name to match simulator / RTDB seeds. */
-export function healthKey(service: { name: string }): string {
-  return service.name;
+export function parseCommaList(raw: string): string[] {
+  return raw
+    .split(',')
+    .map(t => t.trim())
+    .filter(Boolean);
+}
+
+export function healthKey(service: { id: string }): string {
+  return service.id;
+}
+
+export function resolveDependencyIds(tokens: string[], catalogue: Service[]): string[] {
+  const byId = new Set(catalogue.map(s => s.id));
+  const byName = new Map(catalogue.map(s => [s.name.toLowerCase(), s.id]));
+  const resolved: string[] = [];
+
+  for (const token of tokens) {
+    if (byId.has(token)) {
+      resolved.push(token);
+      continue;
+    }
+    const id = byName.get(token.toLowerCase());
+    if (id) resolved.push(id);
+  }
+
+  return [...new Set(resolved)];
+}
+
+export function serviceNameById(id: string, catalogue: Service[]): string {
+  return catalogue.find(s => s.id === id)?.name ?? id;
+}
+
+export function dependencyDisplayNames(ids: string[], catalogue: Service[]): string[] {
+  return ids.map(id => serviceNameById(id, catalogue));
 }

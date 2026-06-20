@@ -3,63 +3,45 @@ import { CatalogueState } from './catalogue.state';
 
 export const selectCatalogueState = createFeatureSelector<CatalogueState>('catalogue');
 
-export const selectAllServices = createSelector(selectCatalogueState, s => s.services);
+export const selectAllServices = createSelector(selectCatalogueState, s => s.allServices);
+export const selectAllLoading = createSelector(selectCatalogueState, s => s.allLoading);
+export const selectAllError = createSelector(selectCatalogueState, s => s.allError);
+
+export const selectPageServices = createSelector(selectCatalogueState, s => s.pageServices);
+export const selectPageLoading = createSelector(selectCatalogueState, s => s.pageLoading);
+export const selectPageError = createSelector(selectCatalogueState, s => s.pageError);
+export const selectTotalCount = createSelector(selectCatalogueState, s => s.totalCount);
+
 export const selectFilters = createSelector(selectCatalogueState, s => s.filters);
 export const selectSearchQuery = createSelector(selectCatalogueState, s => s.searchQuery);
 export const selectSort = createSelector(selectCatalogueState, s => ({
   sortBy: s.sortBy,
   sortOrder: s.sortOrder,
 }));
-export const selectLoading = createSelector(selectCatalogueState, s => s.loading);
 export const selectRegistering = createSelector(selectCatalogueState, s => s.registering);
-export const selectError = createSelector(selectCatalogueState, s => s.error);
+export const selectRegisterError = createSelector(selectCatalogueState, s => s.registerError);
 export const selectPagination = createSelector(selectCatalogueState, s => s.pagination);
 
-export const selectFilteredServices = createSelector(
-  selectAllServices,
-  selectFilters,
-  selectSearchQuery,
-  selectSort,
-  (services, filters, query, { sortBy, sortOrder }) => {
-    let result = [...services];
+export const selectLoading = selectAllLoading;
 
-    if (query) {
-      const q = query.toLowerCase();
-      result = result.filter(
-        s =>
-          s.name.toLowerCase().includes(q) ||
-          s.description?.toLowerCase().includes(q) ||
-          s.techStack?.some(t => t.toLowerCase().includes(q)),
-      );
-    }
-    if (filters.team) result = result.filter(s => s.teamId === filters.team);
-    if (filters.environment) result = result.filter(s => s.environment === filters.environment);
+export const selectError = selectPageError;
 
-    const dir = sortOrder === 'asc' ? 1 : -1;
-    result.sort((a, b) => {
-      const av =
-        sortBy === 'createdAt'
-          ? (a.createdAt?.toMillis() ?? 0)
-          : `${a[sortBy] ?? ''}`.toLowerCase();
-      const bv =
-        sortBy === 'createdAt'
-          ? (b.createdAt?.toMillis() ?? 0)
-          : `${b[sortBy] ?? ''}`.toLowerCase();
-      return av < bv ? -dir : av > bv ? dir : 0;
-    });
-    return result;
-  },
+export const selectCataloguePageRequest = createSelector(
+  selectCatalogueState,
+  s => ({
+    filters: s.filters,
+    searchQuery: s.searchQuery,
+    sortBy: s.sortBy,
+    sortOrder: s.sortOrder,
+    page: s.pagination.currentPage,
+    pageSize: s.pagination.pageSize,
+  }),
 );
 
-export const selectFilteredCount = createSelector(selectFilteredServices, list => list.length);
-
-export const selectPaginatedServices = createSelector(
-  selectFilteredServices,
+export const selectTotalPages = createSelector(
+  selectTotalCount,
   selectPagination,
-  (list, { currentPage, pageSize }) => {
-    const start = (currentPage - 1) * pageSize;
-    return list.slice(start, start + pageSize);
-  },
+  (total, { pageSize }) => Math.max(1, Math.ceil(total / pageSize)),
 );
 
 export const selectAvailableTeams = createSelector(selectAllServices, list => [

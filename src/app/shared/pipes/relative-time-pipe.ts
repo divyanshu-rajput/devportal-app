@@ -8,7 +8,7 @@ export class RelativeTimePipe implements PipeTransform {
     const ms = typeof value === 'number' ? value : value.toMillis?.();
     if (typeof ms !== 'number' || Number.isNaN(ms)) return '';
     const diff = Date.now() - ms;
-    // Future timestamps (clock skew) → treat as just now
+
     if (diff < 0) return 'just now';
     const min = Math.floor(diff / 60000);
     if (min < 1) return 'just now';

@@ -1,5 +1,6 @@
 export const environment = {
   production: false,
+  useEmulators: true,
   firebase: {
     apiKey: 'AIzaSyD-r-tJDCTOLd06F6muR_wUjOsPwqwGfYQ',
     authDomain: 'devportal-97ec9.firebaseapp.com',

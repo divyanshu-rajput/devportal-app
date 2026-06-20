@@ -9,25 +9,39 @@ export interface CatalogueFilters {
 }
 
 export interface CatalogueState {
-  services: Service[];
+
+  allServices: Service[];
+  allLoading: boolean;
+  allError: string | null;
+
+  pageServices: Service[];
+  pageLoading: boolean;
+  pageError: string | null;
+  totalCount: number;
+
   filters: CatalogueFilters;
   searchQuery: string;
   sortBy: SortField;
   sortOrder: SortOrder;
-  loading: boolean;
-  registering: boolean;
-  error: string | null;
   pagination: { currentPage: number; pageSize: number };
+
+  registering: boolean;
+  registerError: string | null;
 }
 
 export const initialCatalogueState: CatalogueState = {
-  services: [],
+  allServices: [],
+  allLoading: false,
+  allError: null,
+  pageServices: [],
+  pageLoading: false,
+  pageError: null,
+  totalCount: 0,
   filters: { team: null, environment: null },
   searchQuery: '',
   sortBy: 'name',
   sortOrder: 'asc',
-  loading: false,
   registering: false,
-  error: null,
+  registerError: null,
   pagination: { currentPage: 1, pageSize: 12 },
 };

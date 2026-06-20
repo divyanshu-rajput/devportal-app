@@ -5,9 +5,13 @@ import { CatalogueFilters } from './catalogue.state';
 export const CatalogueActions = createActionGroup({
   source: 'Catalogue',
   events: {
-    'Load Services': emptyProps(),
-    'Load Services Success': props<{ services: Service[] }>(),
-    'Load Services Failure': props<{ error: string }>(),
+    'Load All Services': emptyProps(),
+    'Load All Services Success': props<{ services: Service[] }>(),
+    'Load All Services Failure': props<{ error: string }>(),
+
+    'Load Catalogue Page': emptyProps(),
+    'Load Catalogue Page Success': props<{ services: Service[]; totalCount: number }>(),
+    'Load Catalogue Page Failure': props<{ error: string }>(),
 
     'Set Filter': props<{ filters: Partial<CatalogueFilters> }>(),
     'Clear Filters': emptyProps(),

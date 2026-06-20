@@ -1,9 +1,12 @@
-import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 import { SlicePipe } from '@angular/common';
+import { Store } from '@ngrx/store';
 import { DurationPipe } from '../../../../shared/pipes/duration-pipe';
 import { RelativeTimePipe } from '../../../../shared/pipes/relative-time-pipe';
 import { PipelineStage } from '../pipeline-stage/pipeline-stage';
 import { Pipeline } from '../../../../shared/models/pipeline.model';
+import { selectAllServices } from '../../../../store/catalogue/catalogue.selectors';
+import { serviceNameById } from '../../../../shared/utils/service.util';
 
 @Component({
   selector: 'app-pipeline-card',
@@ -15,7 +18,12 @@ import { Pipeline } from '../../../../shared/models/pipeline.model';
 export class PipelineCard {
   readonly pipeline = input.required<Pipeline>();
 
-  /** Prefer sum of ran stages — seed `durationSeconds` is often inconsistent. */
+  private catalogue = inject(Store).selectSignal(selectAllServices);
+
+  readonly serviceName = computed(() =>
+    serviceNameById(this.pipeline().serviceId, this.catalogue()),
+  );
+
   readonly displayDuration = computed(() => {
     const stages = this.pipeline().stages ?? [];
     const fromStages = stages

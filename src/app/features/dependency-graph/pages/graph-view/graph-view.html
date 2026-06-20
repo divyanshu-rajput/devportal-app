@@ -1,4 +1,7 @@
 <div class="toolbar">
+  @if (graphLoading()) {
+    <span class="loading">Loading graph…</span>
+  }
   <button type="button" (click)="zoomBy(1.3)" aria-label="Zoom in">＋</button>
   <button type="button" (click)="zoomBy(0.7)" aria-label="Zoom out">－</button>
   <button type="button" (click)="resetView()">Fit</button>

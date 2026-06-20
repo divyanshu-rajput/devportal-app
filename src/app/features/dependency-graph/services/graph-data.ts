@@ -6,7 +6,7 @@ import { GraphNode, GraphLink } from '../graph.types';
 export class GraphDataService {
   build(services: Service[]): { nodes: GraphNode[]; links: GraphLink[] } {
     const nodes: GraphNode[] = services.map(s => ({
-      id: s.name,
+      id: s.id,
       serviceId: s.id,
       name: s.name,
       dependents: s.dependents?.length ?? 0,
@@ -15,9 +15,9 @@ export class GraphDataService {
     const known = new Set(nodes.map(n => n.id));
     const links: GraphLink[] = [];
     for (const s of services) {
-      for (const dep of s.dependencies ?? []) {
-        if (known.has(dep)) {
-          links.push({ source: s.name, target: dep });
+      for (const depId of s.dependencies ?? []) {
+        if (known.has(depId)) {
+          links.push({ source: s.id, target: depId });
         }
       }
     }

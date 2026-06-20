@@ -1,7 +1,6 @@
 import { DestroyRef, Injectable, inject, signal, computed } from '@angular/core';
 import { Database, ref, onValue, Unsubscribe } from '@angular/fire/database';
 import { HealthStatus, HealthState } from '../../shared/models/health.model';
-import { environment } from '../../../environments/environment';
 
 @Injectable({ providedIn: 'root' })
 export class HealthMonitorService {
@@ -29,19 +28,12 @@ export class HealthMonitorService {
 
   constructor() {
     const destroyRef = inject(DestroyRef);
-    // Production reads RTDB (must be written by Admin SDK / backend — clients cannot write).
-    // Development uses HealthSimulatorService → applyLocal only.
-    if (environment.production) {
-      this.unsub = onValue(ref(this.db, 'health'), snapshot => {
-        const data = (snapshot.val() ?? {}) as Record<string, HealthStatus>;
-        this._healthData.set(new Map(Object.entries(data)));
-      });
-      destroyRef.onDestroy(() => this.unsub?.());
-    }
-  }
 
-  applyLocal(updates: Record<string, HealthStatus>): void {
-    this._healthData.set(new Map(Object.entries(updates)));
+    this.unsub = onValue(ref(this.db, 'health'), snapshot => {
+      const data = (snapshot.val() ?? {}) as Record<string, HealthStatus>;
+      this._healthData.set(new Map(Object.entries(data)));
+    });
+    destroyRef.onDestroy(() => this.unsub?.());
   }
 
   statusFor(key: string): HealthState {
